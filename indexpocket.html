@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <title>Pocket Law ม.รามฯ (ภาคซ่อม 1/2569)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Offline-Ready, Mobile-First)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #1e3a5f;
+      --text-header: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e3a5f;
+      --primary-light: #e0e7ff;
+      --primary-text: #1e40af;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --info: #0284c7;
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
+      --info-text: #075985;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #166534;
+      --warn: #ca8a04;
+      --warn-bg: #fefce8;
+      --warn-border: #fef08a;
+      --cloze-bg: #1e3a5f;
+      --cloze-text: #1e3a5f;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --nav-height: 68px;
+      --header-height: 62px;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-subtle: #0f172a;
+      --bg-header: #0f172a;
+      --text-header: #f8fafc;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-light: #1e3a5f;
+      --primary-text: #bae6fd;
+      --accent: #fbbf24;
+      --accent-bg: #451a03;
+      --danger: #f87171;
+      --danger-bg: #2a1215;
+      --danger-border: #7f1d1d;
+      --danger-text: #fca5a5;
+      --info: #38bdf8;
+      --info-bg: #0c2233;
+      --info-border: #075985;
+      --info-text: #7dd3fc;
+      --success: #4ade80;
+      --success-bg: #0d2818;
+      --success-border: #14532d;
+      --success-text: #86efac;
+      --warn: #facc15;
+      --warn-bg: #2c2105;
+      --warn-border: #713f12;
+      --cloze-bg: #38bdf8;
+      --cloze-text: #38bdf8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Sarabun', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Centered Mobile Shell on larger screens */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ==========================================================================
+       HEADER
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-header);
+      color: var(--text-header);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: var(--header-height);
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-sub {
+      font-size: 11.5px;
+      opacity: 0.85;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .countdown-badge {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 17px;
+      transition: background 0.15s;
+    }
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT & TABS
+       ========================================================================== */
+    .app-main {
+      flex: 1;
+      padding: 14px 14px calc(var(--nav-height) + 20px) 14px;
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: var(--nav-height);
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 60;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.15s;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* ==========================================================================
+       COMMON COMPONENTS (Cards, Pills, Buttons, Progress)
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: flex;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .segmented button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .segmented button.active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .segmented button.active {
+      color: #0f172a;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .pill.active {
+      color: #0f172a;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background-color: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--success);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ==========================================================================
+       TAB 1: DECK & ACTIVE RECALL
+       ========================================================================== */
+    .summary-banner {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .summary-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+    .summary-banner-val {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 2px 0 6px 0;
+    }
+    .summary-banner .progress-track {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .summary-banner .progress-fill {
+      background: #4ade80;
+    }
+
+    .subject-card {
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .subject-card:active {
+      transform: scale(0.985);
+    }
+    .subject-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .subject-code {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--primary-light);
+      color: var(--primary-text);
+      margin-bottom: 4px;
+    }
+    .subject-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .subject-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 2px 0 4px 0;
+      color: var(--text-primary);
+    }
+    .subject-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Subject Detail View */
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .back-btn {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    /* Flowchart Box */
+    .flowchart-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .flowchart-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .flowchart-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .flow-step {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .flow-arrow {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Active Recall Toolbar */
+    .recall-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .switch-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Article Card */
+    .article-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .article-num {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .article-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 2px 0 0 0;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+    .star-btn.starred {
+      color: #f59e0b;
+    }
+
+    .article-body {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    /* Cloze Deletion Pill */
+    .cloze-word {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .cloze-word.normal {
+      background-color: var(--primary-light);
+      color: var(--primary-text);
+    }
+    .cloze-word.hidden {
+      background-color: var(--cloze-bg);
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      min-width: 48px;
+      text-align: center;
+      position: relative;
+    }
+    .cloze-word.hidden::after {
+      content: "แตะเฉลย";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .cloze-word.hidden::after {
+      color: #0f172a;
+    }
+    .cloze-word.revealed {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+      cursor: pointer;
+    }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .callout-trap {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+    .callout-trigger {
+      background-color: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+    }
+    .callout-label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 12px;
+    }
+
+    /* Mastery Rating Buttons */
+    .mastery-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .m-btn {
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .m-btn.active-hard {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+    .m-btn.active-mid {
+      background-color: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .m-btn.active-easy {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+
+    /* Personal Note */
+    .note-toggle {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 0 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .note-box {
+      margin-top: 8px;
+      display: none;
+    }
+    .note-box.open {
+      display: block;
+    }
+    .note-textarea {
+      width: 100%;
+      min-height: 64px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       TAB 2: SEARCH & VS MODE
+       ========================================================================== */
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .vs-card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .vs-grid.cols-3 {
+      grid-template-columns: 1fr;
+    }
+    .vs-col {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 12.5px;
+    }
+    .vs-col-head {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       TAB 3: MINI CASE QUIZ
+       ========================================================================== */
+    .quiz-stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .quiz-q-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 8px 0 14px 0;
+      line-height: 1.6;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+    .choice-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+
+    .answer-steps {
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--info-border);
+      background-color: var(--info-bg);
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .answer-steps h4 {
+      margin: 0 0 6px 0;
+      font-size: 13.5px;
+      color: var(--info-text);
+    }
+    .step-item {
+      margin-bottom: 6px;
+    }
+    .step-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       TAB 4: TTS AUDIO PLAYER
+       ========================================================================== */
+    .player-card {
+      background: linear-gradient(145deg, #1e3a5f 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .player-now {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+    .player-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .p-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p-btn.play-main {
+      width: 56px;
+      height: 56px;
+      font-size: 22px;
+      background-color: #38bdf8;
+      color: #0f172a;
+    }
+    .player-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 10px;
+      flex-wrap: wrap;
+    }
+    .speed-group {
+      display: flex;
+      gap: 4px;
+    }
+    .speed-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .playlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .playlist-item.playing {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+    .playlist-item-info {
+      min-width: 0;
+    }
+    .playlist-item-num {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .playlist-item-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-brand">
+        <h1 class="header-title">⚖️ Pocket Law ม.รามฯ</h1>
+        <p class="header-sub">ภาคซ่อม 1/2569 • คณะนิติศาสตร์ (7 วิชา)</p>
+      </div>
+      <div class="header-actions">
+        <span id="countdownBadge" class="countdown-badge">⏳ กำลังคำนวณ...</span>
+        <button id="themeToggle" class="icon-btn" aria-label="สลับโหมดมืด/สว่าง" title="สลับโหมดมืด/สว่าง">🌙</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+      <!-- ==================== TAB 1: คลังมาตรา ==================== -->
+      <section id="tab-deck" class="tab-view active">
+        <!-- Subject List View -->
+        <div id="deckListView">
+          <div class="summary-banner">
+            <div class="summary-banner-top">
+              <span>ความคืบหน้าการท่องจำทั้งหมด</span>
+              <span id="overallMasteryText">0 / 0 มาตรา</span>
+            </div>
+            <div id="overallMasteryPct" class="summary-banner-val">0% แม่นแล้ว</div>
+            <div class="progress-track">
+              <div id="overallMasteryBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="segmented" role="tablist">
+            <button id="sortByDateBtn" class="active" onclick="setSubjectSort('date')">📅 เรียงตามวันสอบ (ใกล้สุดก่อน)</button>
+            <button id="sortByCodeBtn" onclick="setSubjectSort('code')">🔤 เรียงตามรหัสวิชา</button>
+          </div>
+
+          <div id="subjectListContainer"></div>
+        </div>
+
+        <!-- Subject Detail View -->
+        <div id="deckDetailView" style="display: none;">
+          <div class="detail-header">
+            <button class="btn back-btn" onclick="closeSubjectDetail()">← กลับ</button>
+            <div style="min-width: 0;">
+              <div id="detailSubjectCode" class="subject-code" style="margin-bottom: 0;"></div>
+              <div id="detailSubjectName" style="font-weight: 700; font-size: 15px; line-height: 1.3;"></div>
+            </div>
+          </div>
+
+          <!-- Flowchart -->
+          <div class="flowchart-box">
+            <div class="flowchart-title">🧭 ลำดับการคิด (Decision Flowchart)</div>
+            <div id="detailFlowchart" class="flowchart-steps"></div>
+          </div>
+
+          <!-- Active Recall Bar -->
+          <div class="recall-bar">
+            <label class="switch-label">
+              <input type="checkbox" id="clozeToggle" onchange="toggleClozeMode()" />
+              <span>โหมดปิดคำสำคัญ (Active Recall)</span>
+            </label>
+            <button id="revealAllBtn" class="btn" style="padding: 5px 10px; font-size: 12px; display: none;" onclick="toggleRevealAll()">เปิดทั้งหมด</button>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="pill-row">
+            <button class="pill active" data-filter="all" onclick="setArticleFilter('all')">ทั้งหมด</button>
+            <button class="pill" data-filter="unmastered" onclick="setArticleFilter('unmastered')">ยังไม่แม่น</button>
+            <button class="pill" data-filter="starred" onclick="setArticleFilter('starred')">⭐ ปักหมุด</button>
+          </div>
+
+          <div id="articleListContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ค้นจากโจทย์ & VS ==================== -->
+      <section id="tab-search" class="tab-view">
+        <div class="segmented">
+          <button id="subSearchBtn" class="active" onclick="setSearchSubTab('search')">🔍 ค้นหาจากคีย์เวิร์ดโจทย์</button>
+          <button id="subVsBtn" onclick="setSearchSubTab('vs')">⚔️ เทียบมาตราคู่แฝด (VS)</button>
+        </div>
+
+        <!-- Keyword Search Mode -->
+        <div id="searchModeView">
+          <div class="search-input-wrap">
+            <input type="text" id="keywordInput" class="search-input" placeholder="พิมพ์คำจากโจทย์ เช่น ทะเลาะวิวาท, ปฏิเสธลอยๆ..." oninput="renderSearchResults()" />
+            <button id="clearSearchBtn" class="search-clear" onclick="clearSearch()">✕</button>
+          </div>
+
+          <div class="pill-row" id="quickChipsContainer"></div>
+          <div id="searchResultsContainer"></div>
+        </div>
+
+        <!-- VS Mode -->
+        <div id="vsModeView" style="display: none;">
+          <div id="vsListContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ข้อสอบตุ๊กตา 1 นาที ==================== -->
+      <section id="tab-quiz" class="tab-view">
+        <div class="quiz-stats-bar">
+          <span>📊 สถิติสะสม: <strong id="quizStatScore">0 / 0</strong> (<span id="quizStatPct">0%</span>)</span>
+          <button class="btn" style="padding: 4px 10px; font-size: 11.5px;" onclick="resetQuizStats()">รีเซ็ตสถิติ</button>
+        </div>
+
+        <select id="quizSubjectSelect" class="quiz-select" onchange="initQuizSession()">
+          <option value="ALL">🎲 สุ่มรวมทุกวิชา (14 ข้อ)</option>
+        </select>
+
+        <div id="quizCardContainer"></div>
+      </section>
+
+      <!-- ==================== TAB 4: ฟังเสียง (TTS) ==================== -->
+      <section id="tab-tts" class="tab-view">
+        <div class="player-card">
+          <div id="ttsNowSubject" class="player-now">เลือกเพลย์ลิสต์ด้านล่างแล้วกดเล่น</div>
+          <div id="ttsNowTitle" class="player-title">🎧 โหมดฟังเสียงท่องมาตรา</div>
+          <div class="player-controls">
+            <button class="p-btn" onclick="ttsPrev()" aria-label="ก่อนหน้า">⏮</button>
+            <button id="ttsPlayBtn" class="p-btn play-main" onclick="ttsTogglePlay()" aria-label="เล่น/หยุด">▶</button>
+            <button class="p-btn" onclick="ttsStop()" aria-label="หยุดทั้งหมด">⏹</button>
+            <button class="p-btn" onclick="ttsNext()" aria-label="ถัดไป">⏭</button>
+          </div>
+          <div class="player-options">
+            <div class="speed-group">
+              <button class="speed-btn" data-rate="0.8" onclick="setTtsRate(0.8)">0.8x</button>
+              <button class="speed-btn active" data-rate="1.0" onclick="setTtsRate(1.0)">1.0x</button>
+              <button class="speed-btn" data-rate="1.2" onclick="setTtsRate(1.2)">1.2x</button>
+              <button class="speed-btn" data-rate="1.5" onclick="setTtsRate(1.5)">1.5x</button>
+            </div>
+            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+              <input type="checkbox" id="ttsIncludeTrap" checked />
+              <span>อ่านรวมจุดหลอก</span>
+            </label>
+          </div>
+        </div>
+
+        <select id="ttsPlaylistSelect" class="quiz-select" onchange="buildTtsPlaylist()">
+          <option value="UNMASTERED">🔥 เฉพาะมาตราที่ยังไม่แม่น</option>
+        </select>
+
+        <div id="ttsPlaylistContainer"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="เมนูหลัก">
+      <button class="nav-btn active" data-tab="deck" onclick="switchTab('deck')">
+        <span class="nav-icon">📚</span>
+        <span>คลังมาตรา</span>
+      </button>
+      <button class="nav-btn" data-tab="search" onclick="switchTab('search')">
+        <span class="nav-icon">🔍</span>
+        <span>ค้นจากโจทย์</span>
+      </button>
+      <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+        <span class="nav-icon">⚖️</span>
+        <span>ข้อสอบตุ๊กตา</span>
+      </button>
+      <button class="nav-btn" data-tab="tts" onclick="switchTab('tts')">
+        <span class="nav-icon">🎧</span>
+        <span>ฟังเสียง</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. DATA: 7 SUBJECTS, ARTICLES, VS PAIRS, AND 14 MINI CASE QUIZZES
+       ========================================================================== */
+    const SUBJECTS = [
+      {
+        code: "LAW3104",
+        name: "พระธรรมนูญศาลยุติธรรม",
+        credits: 2,
+        examDate: "2027-01-23",
+        examDateThai: "23 ม.ค. 2570",
+        flowchart: [
+          "เช็กเขตอำนาจศาล (ม. 17, 18, 19/1)",
+          "เช็กอำนาจคนเดียว (ม. 24, 25)",
+          "องค์คณะ 2 คน (ม. 26)"
+        ],
+        articles: [
+          {
+            id: "3104-17",
+            num: "ม. 17 - 18",
+            title: "เขตอำนาจศาลแขวงและศาลจังหวัด",
+            body: "ศาลแขวงมีอำนาจพิจารณาพิพากษาคดีแพ่งที่มีทุนทรัพย์ไม่เกิน {{300,000 บาท}} และคดีอาญาที่มีอัตราโทษจำคุกอย่างสูงไม่เกิน {{3 ปี}} หรือปรับไม่เกิน {{60,000 บาท}} (หรือทั้งจำทั้งปรับ) ส่วนศาลจังหวัดมีอำนาจพิจารณาคดีแพ่งและอาญาทั้งปวงที่ไม่อยู่ในอำนาจศาลอื่น",
+            trap: "คดีอาญาต้องดู 'อัตราโทษอย่างสูงตามกฎหมาย' ไม่ใช่โทษที่ศาลจะลงจริง หากฐานความผิดโทษ 5 ปี แม้ศาลจะลงโทษจริง 1 ปี ก็ขึ้นศาลแขวงไม่ได้",
+            trigger: "โจทย์ถามว่าต้องฟ้องศาลแขวงหรือศาลจังหวัด โดยให้ตัวเลขทุนทรัพย์คดีแพ่ง หรืออัตราโทษคดีอาญามา",
+            keywords: ["ศาลแขวง", "ศาลจังหวัด", "300,000", "3 แสน", "3 ปี", "60,000", "เขตอำนาจศาล"]
+          },
+          {
+            id: "3104-19-1",
+            num: "ม. 19/1",
+            title: "เขตอำนาจศาลแพ่งและศาลอาญา (กทม.)",
+            body: "ศาลแพ่งและศาลอาญามีเขตอำนาจตลอดกรุงเทพมหานคร และมีอำนาจพิจารณาพิพากษาคดีที่เกิดขึ้นนอกเขตได้ หากโจทก์มีภูมิลำเนาอยู่ในเขต หรือเป็นคดีที่ศาลเห็นสมควรรับไว้พิจารณา",
+            trap: "ศาลแพ่ง/ศาลอาญาจะรับคดีนอกเขตไว้พิจารณาก็ได้ หรือจะใช้ดุลพินิจโอนไปยังศาลที่มีเขตอำนาจก็ได้",
+            trigger: "เหตุเกิดต่างจังหวัด แต่โจทก์มีภูมิลำเนาใน กทม. แล้วไปยื่นฟ้องที่ศาลแพ่งหรือศาลอาญา",
+            keywords: ["ศาลแพ่ง", "ศาลอาญา", "กทม", "ต่างจังหวัด", "นอกเขต"]
+          },
+          {
+            id: "3104-24",
+            num: "ม. 24",
+            title: "อำนาจผู้พิพากษาคนเดียวในคดีทั่วไป",
+            body: "ผู้พิพากษาคนเดียวมีอำนาจออกหมายเรียก หมายอาญา (หมายจับ หมายค้น หมายขัง) ไต่สวนมูลฟ้องและมีคำสั่งในคดีอาญา ออกหมายปล่อยตัว และมีคำสั่งทางธุรการที่ไม่ใช่การวินิจฉัยชี้ขาดข้อพิพากษาแห่งคดี",
+            trap: "อำนาจตาม ม. 24 ทำได้ทุกศาลโดยไม่จำกัดทุนทรัพย์หรืออัตราโทษ แต่ห้ามวินิจฉัยชี้ขาดประเด็นแห่งคดีที่เกินอำนาจ ม. 25",
+            trigger: "ผู้พิพากษาคนเดียวออกหมายจับ หมายค้น หมายขัง หรือนั่งไต่สวนมูลฟ้องคดีอาญาโทษหนัก",
+            keywords: ["หมายจับ", "หมายค้น", "หมายขัง", "ไต่สวนมูลฟ้อง", "คนเดียว"]
+          },
+          {
+            id: "3104-25",
+            num: "ม. 25 (4)-(5)",
+            title: "อำนาจพิจารณาพิพากษาของผู้พิพากษาคนเดียว",
+            body: "ผู้พิพากษาคนเดียวพิจารณาพิพากษาคดีแพ่งที่มีทุนทรัพย์ไม่เกิน {{300,000 บาท}} และคดีอาญาที่มีอัตราโทษไม่เกิน 3 ปี แต่ในการพิพากษาลงโทษ ห้ามลงโทษจำคุกเกิน {{6 เดือน}} หรือปรับเกิน {{10,000 บาท}} (หรือทั้งจำทั้งปรับ)",
+            trap: "กับดักยอดฮิต! แม้คดีอาญาโทษตามกฎหมายไม่เกิน 3 ปี แต่ถ้าผู้พิพากษาคนเดียวจะลงโทษจำคุกเกิน 6 เดือน หรือปรับเกิน 10,000 บาท ทำไม่ได้ ต้องส่งให้ครบองค์คณะ 2 คน",
+            trigger: "ผู้พิพากษาคนเดียวพิพากษาลงโทษจำคุก 8 เดือน หรือปรับ 15,000 บาท ในคดีที่โทษไม่เกิน 3 ปี",
+            keywords: ["เกิน 6 เดือน", "6 เดือน", "10,000", "ลงโทษ", "ผู้พิพากษาคนเดียว"]
+          },
+          {
+            id: "3104-26",
+            num: "ม. 26",
+            title: "องค์คณะผู้พิพากษาศาลชั้นต้น",
+            body: "การพิจารณาพิพากษาคดีในศาลชั้นต้น ต้องมีผู้พิพากษาเป็นองค์คณะอย่างน้อย {{2 คน}} (เว้นแต่กรณีอยู่ในอำนาจผู้พิพากษาคนเดียวตาม ม. 24, 25) หากขาดองค์คณะถือว่าเป็นการพิจารณาพิพากษาโดยมิชอบด้วยกฎหมาย",
+            trap: "ถ้าผู้พิพากษาคนเดียวก้าวล่วงไปพิพากษาคดีแพ่ง 5 แสน หรืออาญาโทษ 5 ปี คำพิพากษานั้นไม่ชอบด้วยกฎหมายทันที",
+            trigger: "ผู้พิพากษาคนเดียวไปนั่งพิจารณาพิพากษาคดีที่ทุนทรัพย์เกิน 3 แสน หรือคดีอาญาโทษเกิน 3 ปี",
+            keywords: ["องค์คณะ", "2 คน", "ขาดองค์คณะ", "พิพากษามิชอบ"]
+          },
+          {
+            id: "3104-28-31",
+            num: "ม. 28, 29, 31",
+            title: "ความเห็นแย้ง ตรวจสำนวน และเหตุจำเป็นฯ",
+            body: "ผู้พิพากษาเสียงข้างน้อยทำความเห็นแย้งแนบสำนวนได้ (ม. 28) อธิบดี/หัวหน้าศาลตรวจสำนวนและทำความเห็นแย้งได้ (ม. 29) และกรณีเกิดเหตุจำเป็นอันมิอาจก้าวล่วงได้ เช่น ป่วยกะทันหัน ตาย ลาออก ให้ผู้พิพากษาอื่นนั่งพิจารณาแทนได้ (ม. 31)",
+            trap: "เหตุที่ไม่ใช่ 'เหตุจำเป็นอันมิอาจก้าวล่วงได้' เช่น ลาราชการธรรมดา ไปประชุม ไปอบรม หากอ้างเหตุนี้ให้คนอื่นนั่งแทน ถือว่าองค์คณะไม่ชอบ",
+            trigger: "ผู้พิพากษาป่วยกะทันหัน ลาพักร้อน หรือไปประชุม แล้วให้ผู้พิพากษาอื่นมานั่งแทน",
+            keywords: ["ความเห็นแย้ง", "ตรวจสำนวน", "เหตุจำเป็น", "ป่วย", "ลาประชุม"]
+          },
+          {
+            id: "3104-32-33",
+            num: "ม. 32 - 33",
+            title: "การจ่าย โอน และเรียกคืนสำนวนคดี",
+            body: "หัวหน้าศาล/อธิบดีเป็นผู้จ่ายสำนวนคดีแก่ผู้พิพากษา (ม. 32) เมื่อจ่ายสำนวนไปแล้ว ห้ามเรียกคืนหรือโอนสำนวนคดี เว้นแต่มีเหตุอันสมควรหรือเหตุจำเป็นตามกฎหมาย (ม. 33)",
+            trap: "หัวหน้าศาลจะเรียกคืนสำนวนตามอำเภอใจเพราะไม่พอใจความเห็นของผู้พิพากษาเจ้าของสำนวนไม่ได้",
+            trigger: "หัวหน้าศาลสั่งเรียกคืนสำนวนหรือโอนสำนวนไปให้องค์คณะอื่นโดยไม่มีเหตุอันสมควร",
+            keywords: ["จ่ายสำนวน", "เรียกคืนสำนวน", "โอนสำนวน"]
+          }
+        ]
+      },
+      {
+        code: "LAW3105",
+        name: "กฎหมายวิธีพิจารณาความแพ่ง 1",
+        credits: 3,
+        examDate: "2027-01-21",
+        examDateThai: "21 ม.ค. 2570",
+        flowchart: [
+          "อำนาจฟ้อง (ม. 55)",
+          "เขตศาล (ม. 4, 4 ทวิ)",
+          "คำฟ้อง (ม. 172)",
+          "คำให้การ/ฟ้องแย้ง (ม. 177)",
+          "ฟ้องซ้อน/ซ้ำ (ม. 173, 144, 148)"
+        ],
+        articles: [
+          {
+            id: "3105-4",
+            num: "ม. 4, ม. 4 ทวิ",
+            title: "เขตอำนาจศาลในคดีแพ่ง",
+            body: "คดีมีข้อพิพาทให้ยื่นฟ้องต่อศาลที่จำเลยมีภูมิลำเนาหรือศาลที่มูลคดีเกิด (ม. 4(1)) คดีไม่มีข้อพิพาทให้ยื่นต่อศาลที่ผู้ร้องมีภูมิลำเนาหรือที่เกิดเหตุ (ม. 4(2)) ส่วนคดีเกี่ยวกับอสังหาริมทรัพย์ให้ฟ้องต่อศาลที่อสังหาริมทรัพย์ตั้งอยู่ หรือศาลที่จำเลยมีภูมิลำเนา (ม. 4 ทวิ)",
+            trap: "คดีเกี่ยวกับอสังหาริมทรัพย์ (เช่น ฟ้องขับไล่ แบ่งกรรมสิทธิ์ที่ดิน) ฟ้องที่ 'ศาลที่มูลคดีเกิด' ไม่ได้ ต้องดูที่ตั้งทรัพย์หรือภูมิลำเนาจำเลยเท่านั้น",
+            trigger: "โจทย์ถามว่าต้องยื่นฟ้องคดีแพ่งหรือคดีที่ดินต่อศาลจังหวัดไหน",
+            keywords: ["เขตอำนาจศาล", "ภูมิลำเนา", "มูลคดีเกิด", "อสังหาริมทรัพย์", "ที่ดิน"]
+          },
+          {
+            id: "3105-55",
+            num: "ม. 55",
+            title: "อำนาจฟ้องและผู้มีส่วนได้เสีย",
+            body: "เมื่อมีข้อโต้แย้งเกิดขึ้นเกี่ยวกับสิทธิหรือหน้าที่ของบุคคลใดตามกฎหมายแพ่ง ({{โต้แย้งสิทธิ}}) หรือบุคคลใดจะต้องใช้สิทธิทางศาล ({{ใช้สิทธิทางศาล}}) บุคคลนั้นชอบที่จะเสนอคดีของตนต่อศาลส่วนแพ่งที่มีเขตอำนาจได้",
+            trap: "เช็กประตูแรกเสมอ! ถ้าหนี้ยังไม่ถึงกำหนดชำระ หรือโจทก์ไม่ใช่คู่สัญญา/เจ้าของทรัพย์ ถือว่ายังไม่ถูกโต้แย้งสิทธิ ไม่มีอำนาจฟ้อง",
+            trigger: "โจทย์ถามว่าโจทก์มีอำนาจฟ้องหรือไม่ เช่น ฟ้องก่อนหนี้ถึงกำหนด หรือขอตั้งผู้จัดการมรดก",
+            keywords: ["อำนาจฟ้อง", "โต้แย้งสิทธิ", "ใช้สิทธิทางศาล", "ผู้จัดการมรดก"]
+          },
+          {
+            id: "3105-57",
+            num: "ม. 57 (1)-(3)",
+            title: "การร้องสอด (คู่ความฝ่ายที่สาม)",
+            body: "บุคคลภายนอกเข้ามาเป็นคู่ความได้ 3 กรณี: (1) ร้องสอดเพื่ออ้างสิทธิของตนเป็นปฏิปักษ์กับทั้งโจทก์และจำเลย (2) ร้องสอดเข้ามาร่วมเป็นฝ่ายเดียวกับโจทก์หรือจำเลยเพราะมีส่วนได้เสีย (3) ถูกหมายเรียกให้เข้ามาในคดี",
+            trap: "ต้องแยกอนุมาตราให้ถูก (1) = สู้กับทั้งคู่เพื่อเอาของตัวเอง, (2) = ช่วยฝ่ายใดฝ่ายหนึ่ง, (3) = โดนเรียกเข้ามา",
+            trigger: "บุคคลภายนอกขอเข้ามาในคดีแพ่งที่คนอื่นกำลังฟ้องร้องกันอยู่",
+            keywords: ["ร้องสอด", "บุคคลภายนอก", "คู่ความฝ่ายที่สาม", "หมายเรียก"]
+          },
+          {
+            id: "3105-172",
+            num: "ม. 172 วรรคสอง",
+            title: "คำฟ้องต้องชัดแจ้ง (ฟ้องเคลือบคลุม)",
+            body: "คำฟ้องต้องแสดงโดยแจ้งชัดซึ่งสภาพแห่งข้อหา ข้ออ้างที่อาศัยเป็นหลักแห่งข้อหา และคำขอบังคับ หากบรรยายฟ้องคลุมเครือจนจำเลยไม่อาจเข้าใจข้อหาและต่อสู้คดีได้ ถือเป็น {{ฟ้องเคลือบคลุม}}",
+            trap: "ถ้าจำเลยเข้าใจข้อหาดีและยื่นคำให้การต่อสู้คดีได้ถูกต้อง ไม่ถือว่าเป็นฟ้องเคลือบคลุม",
+            trigger: "โจทก์บรรยายฟ้องไม่ระบุวันเวลา สถานที่ หรือจำนวนเงินให้ชัดเจน",
+            keywords: ["ฟ้องเคลือบคลุม", "สภาพแห่งข้อหา", "คำฟ้อง"]
+          },
+          {
+            id: "3105-173",
+            num: "ม. 173 วรรคสอง (1)",
+            title: "ห้ามฟ้องซ้อน",
+            body: "นับแต่เวลาที่ได้ยื่นคำฟ้องแล้ว คดีนั้นอยู่ในระหว่างพิจารณา ผลคือห้ามมิให้โจทก์ยื่นคำฟ้องเรื่องเดียวกันนั้นต่อศาลเดียวกันหรือต่อศาลอื่นอีก ({{ฟ้องซ้อน}})",
+            trap: "กฎหมายห้ามเฉพาะ 'โจทก์' ฟ้องซ้อน หากคดีแรก ก. ฟ้อง ข. แล้วคดีที่สอง ข. มาฟ้อง ก. ในเรื่องเดียวกัน ไม่ใช่ฟ้องซ้อน!",
+            trigger: "คดีแรกยังพิจารณาไม่เสร็จ (ยังไม่จบ) โจทก์คนเดิมไปฟ้องจำเลยเรื่องเดียวกันอีกศาลหนึ่ง",
+            keywords: ["ฟ้องซ้อน", "ระหว่างพิจารณา", "ฟ้องเรื่องเดียวกัน"]
+          },
+          {
+            id: "3105-177",
+            num: "ม. 177 วรรคสอง-สาม",
+            title: "คำให้การและฟ้องแย้ง",
+            body: "จำเลยต้องแสดงโดยชัดแจ้งในคำให้การว่ายอมรับหรือปฏิเสธข้ออ้างของโจทก์พร้อมเหตุผล การปฏิเสธลอยๆ ถือว่า {{ยอมรับข้อเท็จจริง}} ส่วนฟ้องแย้งต้องเป็นเรื่องที่เกี่ยวกับคำฟ้องเดิมพอที่จะรวมพิจารณาด้วยกันได้",
+            trap: "คำให้การว่า 'ขอปฏิเสธฟ้องโจทก์ทั้งสิ้น' โดยไม่ให้เหตุผล = ปฏิเสธลอยๆ เท่ากับรับสารภาพตามฟ้อง! และฟ้องแย้งเรื่องอื่นที่ไม่เกี่ยวต้องแยกฟ้องใหม่",
+            trigger: "จำเลยปฏิเสธลอยๆ หรือจำเลยฟ้องสวนกลับโจทก์มาในคำให้การ",
+            keywords: ["ปฏิเสธลอยๆ", "คำให้การ", "ฟ้องแย้ง", "ยอมรับข้อเท็จจริง"]
+          },
+          {
+            id: "3105-144",
+            num: "ม. 144",
+            title: "ห้ามดำเนินกระบวนพิจารณาซ้ำ",
+            body: "เมื่อศาลใดมีคำพิพากษาหรือคำสั่งวินิจฉัยชี้ขาดคดีหรือในประเด็นข้อใดแห่งคดีแล้ว ห้ามมิให้ดำเนินกระบวนพิจารณาในศาลนั้นอันเกี่ยวกับคดีหรือประเด็นที่ได้วินิจฉัยชี้ขาดแล้วนั้น ({{ดำเนินกระบวนพิจารณาซ้ำ}})",
+            trap: "เกิดใน 'คดีเดียวกัน' หรือคดีที่ยังเกี่ยวพันกันอยู่ ต่างจากฟ้องซ้ำ (ม. 148) ที่คดีแรกต้องถึงที่สุดแล้ว",
+            trigger: "ศาลสั่งหรือวินิจฉัยประเด็นนั้นไปแล้ว คู่ความมายื่นคำร้องขอให้วินิจฉัยประเด็นเดิมอีกในคดีเดียวกัน",
+            keywords: ["ดำเนินกระบวนพิจารณาซ้ำ", "พิจารณาซ้ำ", "คดีเดียวกัน"]
+          },
+          {
+            id: "3105-148",
+            num: "ม. 148",
+            title: "ห้ามฟ้องซ้ำ",
+            body: "คดีที่ได้มีคำพิพากษาหรือคำสั่งถึงที่สุดแล้ว ห้ามมิให้คู่ความเดียวกันรื้อร้องฟ้องกันอีกในประเด็นที่ได้วินิจฉัยโดยอาศัยเหตุอย่างเดียวกัน ({{ฟ้องซ้ำ}})",
+            trap: "ต้องครบ 3 เงื่อนไข: (1) คดีแรกถึงที่สุดแล้ว (2) คู่ความเดียวกันหรือผู้สืบสิทธิ (3) ประเด็นเดียวกันอาศัยเหตุอย่างเดียวกัน",
+            trigger: "คดีแรกพิพากษาถึงที่สุดไปแล้ว คู่ความเดิมนำเรื่องเดิมมาฟ้องใหม่",
+            keywords: ["ฟ้องซ้ำ", "ถึงที่สุดแล้ว", "คู่ความเดียวกัน"]
+          }
+        ]
+      },
+      {
+        code: "LAW3106",
+        name: "กฎหมายวิธีพิจารณาความอาญา 1",
+        credits: 3,
+        examDate: "2027-01-26",
+        examDateThai: "26 ม.ค. 2570",
+        flowchart: [
+          "ผู้เสียหายโดยนิตินัย (ม. 2(4))",
+          "ร้องทุกข์ (ม. 121)",
+          "สอบสวน (ม. 120)",
+          "ฟ้อง/โจทก์ร่วม (ม. 28, 30)",
+          "ฟ้องระงับ (ม. 39)"
+        ],
+        articles: [
+          {
+            id: "3106-2-4",
+            num: "ม. 2 (4)",
+            title: "นิยามผู้เสียหาย (ผู้เสียหายโดยนิตินัย)",
+            body: "บุคคลผู้ได้รับความเสียหายเนื่องจากการกระทำผิดฐานใดฐานหนึ่ง และต้องเป็น {{ผู้เสียหายโดยนิตินัย}} คือต้องมือสะอาด ไม่มีส่วนร่วมในการกระทำความผิดหรือก่อให้เกิดความผิดนั้น",
+            trap: "จุดหลอกอันดับ 1! สมัครใจทะเลาะวิวาท เล่นการพนันแล้วถูกโกง หรือยินยอมให้ทำแท้งผิดกฎหมาย = ไม่ใช่ผู้เสียหายโดยนิตินัย ไม่มีอำนาจร้องทุกข์ ฟ้องเอง หรือเป็นโจทก์ร่วมไม่ได้",
+            trigger: "ตัวละครสมัครใจชกต่อยทะเลาะวิวาท หรือร่วมทำผิดกฎหมายด้วย แล้วไปแจ้งความ/ฟ้องคดี",
+            keywords: ["ทะเลาะวิวาท", "ผู้เสียหายโดยนิตินัย", "มือสะอาด", "เล่นพนัน", "สมัครใจ"]
+          },
+          {
+            id: "3106-5",
+            num: "ม. 5 (1)-(2)",
+            title: "ผู้มีอำนาจจัดการแทนผู้เสียหาย",
+            body: "(1) ผู้แทนโดยชอบธรรมหรือผู้อนุบาลจัดการแทนผู้เยาว์/คนไร้ความสามารถ (2) ผู้บุพการี ผู้สืบสันดาน สามีหรือภริยาที่ {{จดทะเบียนสมรส}} จัดการแทนได้เฉพาะกรณีผู้เสียหายถูกทำร้ายถึงตายหรือบาดเจ็บจนจัดการเองไม่ได้",
+            trap: "สามีภริยาที่อยู่กินกันโดยไม่ได้จดทะเบียนสมรส ไม่มีอำนาจจัดการแทนตาม ม. 5(2)! และถ้าผู้เสียหายบาดเจ็บเล็กน้อยยังจัดการเองได้ พ่อแม่จะมาฟ้องแทนไม่ได้",
+            trigger: "ผู้เสียหายถูกทำร้ายตายหรือโคม่า แล้วพ่อแม่หรือสามี/ภริยาที่ไม่ได้จดทะเบียนมาฟ้องแทน",
+            keywords: ["จัดการแทน", "จดทะเบียนสมรส", "สามีภริยา", "ผู้เยาว์", "ถึงตาย"]
+          },
+          {
+            id: "3106-28-30",
+            num: "ม. 28, ม. 30",
+            title: "ผู้มีอำนาจฟ้องและโจทก์ร่วม",
+            body: "บุคคลที่มีอำนาจฟ้องคดีอาญาต่อศาล ได้แก่ พนักงานอัยการ (ม. 28(1)) และผู้เสียหาย (ม. 28(2)) หากอัยการฟ้องแล้ว ผู้เสียหายสามารถยื่นคำร้องขอเข้าร่วมเป็นโจทก์ได้ในระยะใดก่อนศาลชั้นต้นพิพากษา (ม. 30)",
+            trap: "ถ้าไม่ใช่ผู้เสียหายโดยนิตินัย แม้จะเป็นความผิดอาญาแผ่นดินที่อัยการฟ้องได้ ผู้บาดเจ็บก็ขอเข้าร่วมเป็นโจทก์ตาม ม. 30 ไม่ได้",
+            trigger: "ผู้เสียหายขอเข้าร่วมเป็นโจทก์กับอัยการ หรือขอเข้าเป็นโจทก์ร่วมหลังศาลชั้นต้นพิพากษาแล้ว",
+            keywords: ["โจทก์ร่วม", "อำนาจฟ้องอาญา", "ก่อนศาลชั้นต้นพิพากษา"]
+          },
+          {
+            id: "3106-39",
+            num: "ม. 39 (1), (4), (6)",
+            title: "สิทธินำคดีอาญามาฟ้องระงับ",
+            body: "สิทธินำคดีอาญามาฟ้องย่อมระงับไปเมื่อ: (1) ผู้กระทำความผิดตาย (4) มี {{คำพิพากษาเสร็จเด็ดขาด}} ในความผิดซึ่งได้ฟ้อง (6) คดีความผิดต่อส่วนตัว ได้มีการถอนคำร้องทุกข์ ถอนฟ้อง หรือยอมความโดยชอบ",
+            trap: "ม. 39(4) ดูที่ 'การกระทำเดียวกัน' แม้เปลี่ยนฐานความผิดหรือเปลี่ยนโจทก์ก็ฟ้องซ้ำไม่ได้ ส่วน ม. 39(6) ยอมความระงับได้เฉพาะความผิดต่อส่วนตัว (อาญาแผ่นดินไม่ระงับ)",
+            trigger: "จำเลยตาย, เคยถูกพิพากษาในการกระทำนั้นแล้วมาฟ้องอีก, หรือยอมความกันในคดีอาญา",
+            keywords: ["ฟ้องระงับ", "คำพิพากษาเสร็จเด็ดขาด", "ยอมความ", "ฟ้องซ้ำอาญา"]
+          },
+          {
+            id: "3106-120",
+            num: "ม. 120",
+            title: "เงื่อนไขอำนาจฟ้องของพนักงานอัยการ",
+            body: "ห้ามมิให้พนักงานอัยการยื่นฟ้องคดีใดต่อศาล โดยมิได้มี {{การสอบสวน}} ในความผิดนั้นก่อน",
+            trap: "ถ้าไม่มีการสอบสวน หรือการสอบสวนไม่ชอบด้วยกฎหมาย (เช่น ความผิดต่อส่วนตัวแต่ไม่มีคำร้องทุกข์) อัยการไม่มีอำนาจฟ้อง ศาลต้องยกฟ้อง",
+            trigger: "อัยการฟ้องข้อหาเพิ่มเติมที่พนักงานสอบสวนไม่เคยแจ้งข้อหาและสอบสวนมาก่อน",
+            keywords: ["ห้ามอัยการฟ้อง", "ไม่มีการสอบสวน", "สอบสวนมิชอบ"]
+          },
+          {
+            id: "3106-121",
+            num: "ม. 121",
+            title: "อำนาจสอบสวนและคำร้องทุกข์",
+            body: "พนักงานสอบสวนมีอำนาจสอบสวนคดีอาญาทั้งปวง แต่ในคดีความผิดต่อส่วนตัว ห้ามมิให้ทำการสอบสวนเว้นแต่จะมี {{คำร้องทุกข์ตามระเบียบ}}",
+            trap: "ความผิดต่อส่วนตัว (เช่น ยักยอก ฉ้อโกง หมิ่นประมาท) ถ้าผู้เสียหายไม่ร้องทุกข์ ตำรวจสอบสวนเองไม่ได้ และส่งผลให้อัยการฟ้องไม่ได้ตาม ม. 120",
+            trigger: "ตำรวจจับและสอบสวนคดียักยอก/ฉ้อโกงเองโดยผู้เสียหายไม่ได้แจ้งความร้องทุกข์",
+            keywords: ["ความผิดต่อส่วนตัว", "คำร้องทุกข์", "อำนาจสอบสวน", "ยักยอก", "ฉ้อโกง"]
+          },
+          {
+            id: "3106-43-44-1",
+            num: "ม. 43, ม. 44/1",
+            title: "คดีแพ่งเกี่ยวเนื่องกับคดีอาญา",
+            body: "อัยการมีอำนาจขอคืนทรัพย์สินหรือราคาแทนผู้เสียหายได้ใน 9 ฐานความผิด (ม. 43) และในคดีที่อัยการเป็นโจทก์ ผู้เสียหายมีสิทธิยื่นคำร้องขอให้จำเลยชดใช้ค่าสินไหมทดแทนเข้ามาในคดีอาญาได้ (ม. 44/1)",
+            trap: "ม. 44/1 ผู้เสียหายต้องยื่นคำร้องก่อนเริ่มสืบพยาน (หรือก่อนศาลวินิจฉัยหากไม่มีการสืบพยาน) และต้องเป็นความเสียหายโดยตรงจากการกระทำผิด",
+            trigger: "ผู้เสียหายอยากเรียกค่าเสียหาย/ค่ารักษาพยาบาลในคดีอาญาที่อัยการฟ้องโดยไม่ต้องไปฟ้องแพ่งใหม่",
+            keywords: ["ค่าสินไหมทดแทน", "คดีแพ่งเกี่ยวเนื่อง", "ขอคืนทรัพย์", "44/1"]
+          }
+        ]
+      },
+      {
+        code: "LAW3107",
+        name: "กฎหมายวิธีพิจารณาความแพ่ง 2",
+        credits: 2,
+        examDate: "2027-01-23",
+        examDateThai: "23 ม.ค. 2570",
+        flowchart: [
+          "อุทธรณ์ข้อเท็จจริง/กฎหมาย (ม. 224, 225)",
+          "คำสั่งระหว่างพิจารณา (ม. 226 vs 228)",
+          "คุ้มครองชั่วคราว (ม. 254)",
+          "บังคับคดี/ร้องขัดทรัพย์ (ม. 323, 324)"
+        ],
+        articles: [
+          {
+            id: "3107-224",
+            num: "ม. 224 วรรคหนึ่ง",
+            title: "ข้อห้ามอุทธรณ์ในปัญหาข้อเท็จจริง",
+            body: "ในคดีที่ราคาทรัพย์สินหรือจำนวนทุนทรัพย์ที่พิพาทกันในชั้นอุทธรณ์ ({{ทุนทรัพย์ชั้นอุทธรณ์}}) ไม่เกิน {{50,000 บาท}} ห้ามมิให้คู่ความอุทธรณ์ในปัญหาข้อเท็จจริง เว้นแต่ผู้พิพากษาที่นั่งพิจารณาทำความเห็นแย้งหรือรับรองว่ามีเหตุอันควรอุทธรณ์",
+            trap: "ดู 'ทุนทรัพย์ชั้นอุทธรณ์' ไม่ใช่ทุนทรัพย์ตอนฟ้อง! เช่น ฟ้อง 1 แสน ศาลให้ 6 หมื่น โจทก์อุทธรณ์เอาอีก 4 หมื่น = ไม่เกิน 50,000 บาท ต้องห้ามอุทธรณ์ข้อเท็จจริง",
+            trigger: "โจทย์ให้ทุนทรัพย์ตอนฟ้องกับยอดที่ศาลชั้นต้นพิพากษา แล้วถามว่าอุทธรณ์ข้อเท็จจริงได้ไหม",
+            keywords: ["50,000 บาท", "50,000", "อุทธรณ์ข้อเท็จจริง", "ทุนทรัพย์ชั้นอุทธรณ์"]
+          },
+          {
+            id: "3107-225",
+            num: "ม. 225",
+            title: "ข้อจำกัดสิทธิอุทธรณ์",
+            body: "ข้อเท็จจริงหรือข้อกฎหมายที่จะยกขึ้นอ้างในการยื่นอุทธรณ์นั้น คู่ความจะต้องกล่าวไว้โดยชัดแจ้งและต้องเป็นข้อที่ได้ยกขึ้นว่ากันมาแล้วโดยชอบในศาลชั้นต้น เว้นแต่เป็น {{ปัญหาความสงบเรียบร้อย}} ของประชาชน",
+            trap: "หากคู่ความไม่เคยต่อสู้เรื่องอายุความไว้ในศาลชั้นต้น จะมายกขึ้นอ้างในชั้นอุทธรณ์ไม่ได้ (เพราะอายุความไม่ใช่ปัญหาความสงบเรียบร้อย)",
+            trigger: "จำเลยเพิ่งนึกข้อต่อสู้ใหม่ได้ในชั้นอุทธรณ์ ทั้งที่ไม่เคยให้การไว้ในศาลชั้นต้น",
+            keywords: ["ข้อที่ไม่ได้ยกขึ้นว่ากันมาแล้ว", "ความสงบเรียบร้อย", "อุทธรณ์"]
+          },
+          {
+            id: "3107-226",
+            num: "ม. 226",
+            title: "คำสั่งระหว่างพิจารณา",
+            body: "คำสั่งของศาลที่ไม่ได้ทำให้คดีเสร็จไปทั้งเรื่อง (เช่น สั่งงดสืบพยาน สั่งไม่ให้เลื่อนคดี) ห้ามอุทธรณ์คำสั่งนั้นในระหว่างพิจารณา คู่ความต้อง {{โต้แย้งคำสั่งไว้}} แล้วจึงอุทธรณ์ได้ภายใน 1 เดือนนับแต่วันที่ศาลมีคำพิพากษา",
+            trap: "ถ้าไม่ได้แถลงโต้แย้งคำสั่งไว้ก่อนศาลพิพากษา = หมดสิทธิอุทธรณ์คำสั่งนั้นโดยเด็ดขาด!",
+            trigger: "ศาลสั่งงดสืบพยานหรือสั่งไม่รับคำร้องขอแก้ไขคำให้การ แล้วคู่ความจะอุทธรณ์ทันทีหรือลืมโต้แย้ง",
+            keywords: ["คำสั่งระหว่างพิจารณา", "โต้แย้งคำสั่ง", "งดสืบพยาน"]
+          },
+          {
+            id: "3107-227-228",
+            num: "ม. 227 - 228",
+            title: "คำสั่งที่ไม่ใช่คำสั่งระหว่างพิจารณา",
+            body: "คำสั่งไม่รับหรือคืนคำคู่ความ (เช่น ไม่รับคำฟ้อง) คำสั่งชี้ขาดเบื้องต้นที่ทำให้คดีเสร็จไป หรือคำสั่งคุ้มครองชั่วคราว ไม่ถือเป็นคำสั่งระหว่างพิจารณา คู่ความสามารถอุทธรณ์ได้ทันทีโดยไม่ต้องรอศาลพิพากษาและไม่ต้องโต้แย้งไว้ก่อน",
+            trap: "ระวังสับสนกับ ม. 226! คำสั่งคุ้มครองชั่วคราว (ม. 228(2)) และคำสั่งไม่รับคำฟ้อง อุทธรณ์ได้ทันทีภายใน 1 เดือนนับแต่วันมีคำสั่ง",
+            trigger: "ศาลสั่งไม่รับคำฟ้อง หรือสั่งยึดทรัพย์ชั่วคราว แล้วคู่ความต้องการอุทธรณ์ทันที",
+            keywords: ["ไม่รับคำฟ้อง", "อุทธรณ์ทันที", "228"]
+          },
+          {
+            id: "3107-231",
+            num: "ม. 231",
+            title: "การขอทุเลาการบังคับคดีระหว่างอุทธรณ์",
+            body: "การยื่นอุทธรณ์ย่อมไม่เป็นการทุเลาการบังคับตามคำพิพากษาหรือคำสั่งของศาลชั้นต้น แต่คู่ความที่ยื่นอุทธรณ์อาจยื่นคำขอต่อศาลเพื่อขอให้ทุเลาการบังคับคดีไว้ก่อนได้",
+            trap: "จำเลยแพ้คดีแล้วอุทธรณ์เฉยๆ เจ้าหนี้ยังยึดทรัพย์บังคับคดีได้ตามปกติ ถ้าไม่อยากถูกยึดต้องยื่นคำร้องขอทุเลาฯ ด้วย",
+            trigger: "จำเลยอุทธรณ์คดีแล้ว แต่เจ้าหนี้ยังนำเจ้าพนักงานบังคับคดีมายึดทรัพย์",
+            keywords: ["ทุเลาการบังคับคดี", "ยึดทรัพย์ระหว่างอุทธรณ์"]
+          },
+          {
+            id: "3107-254",
+            num: "ม. 254",
+            title: "วิธีการชั่วคราวก่อนพิพากษา",
+            body: "ในคดีที่โจทก์ฟ้องแล้ว โจทก์มีสิทธิยื่นคำขอฝ่ายเดียวให้ศาลสั่งคุ้มครองชั่วคราวก่อนพิพากษาได้ เช่น ยึดหรืออายัดทรัพย์สินของจำเลยชั่วคราว หรือห้ามจำเลยโอนย้ายจำหน่ายทรัพย์สิน",
+            trap: "ม. 254 เป็นสิทธิของ 'โจทก์' เท่านั้น หากจำเลยต้องการคุ้มครองประโยชน์ระหว่างพิจารณาต้องไปใช้ ม. 264",
+            trigger: "โจทก์กลัวจำเลยยักย้ายถ่ายเททรัพย์หนีก่อนศาลพิพากษา จึงขอยึด/อายัดไว้ก่อน",
+            keywords: ["คุ้มครองชั่วคราว", "วิธีการชั่วคราว", "ยักย้ายทรัพย์", "254"]
+          },
+          {
+            id: "3107-323-324",
+            num: "ม. 323 - 324",
+            title: "ร้องขัดทรัพย์ vs การกันส่วน",
+            body: "หากเจ้าพนักงานบังคับคดียึดทรัพย์ของบุคคลภายนอก บุคคลภายนอกยื่นคำร้องขอให้ปล่อยทรัพย์ได้เรียกว่า {{ร้องขัดทรัพย์}} (ม. 323) แต่หากเป็นทรัพย์ที่มีเจ้าของรวมกับลูกหนี้ เจ้าของรวมต้องยื่นคำร้องขอ {{การกันส่วน}} (ม. 324)",
+            trap: "จุดหลอกประจำ! ถ้าเป็น 'เจ้าของรวม' กับลูกหนี้ตามคำพิพากษา จะมาร้องขัดทรัพย์ (ม. 323) ไม่ได้ ต้องไปขอกันส่วน (ม. 324) เท่านั้น",
+            trigger: "เจ้าหนี้ยึดทรัพย์ที่บุคคลภายนอกอ้างว่าเป็นของตน หรือยึดที่ดินที่มีชื่อเจ้าของร่วมกับลูกหนี้",
+            keywords: ["ร้องขัดทรัพย์", "กันส่วน", "เจ้าของรวม", "บุคคลภายนอก", "ยึดทรัพย์"]
+          }
+        ]
+      },
+      {
+        code: "LAW3112",
+        name: "กฎหมายปกครอง",
+        credits: 3,
+        examDate: "2027-01-23",
+        examDateThai: "23 ม.ค. 2570",
+        flowchart: [
+          "คำสั่งทางปกครอง vs กฎ (ม. 5)",
+          "เยียวยาภายใน 15 วัน (ม. 44, ม. 42 ว.2)",
+          "อำนาจศาลปกครอง (ม. 9)",
+          "ละเมิดใน/นอกหน้าที่ (ม. 5 vs ม. 6)"
+        ],
+        articles: [
+          {
+            id: "3112-9",
+            num: "พ.ร.บ. จัดตั้งศาลปกครองฯ ม. 9",
+            title: "เขตอำนาจศาลปกครอง",
+            body: "ศาลปกครองมีอำนาจพิจารณาพิพากษาคดีพิพาท 4 กลุ่มหลัก: (1) หน่วยงานรัฐ/เจ้าหน้าที่กระทำการโดยไม่ชอบด้วยกฎหมาย (2) ละเลยต่อหน้าที่หรือล่าช้าเกินสมควร (3) ละเมิดทางปกครองหรือความรับผิดอย่างอื่น (4) สัญญาทางปกครอง",
+            trap: "ถ้าเป็นสัญญาซื้อขายทั่วไปที่รัฐไม่ได้ใช้อำนาจเหนือกว่าเอกชน ไม่ใช่สัญญาทางปกครอง ต้องฟ้องศาลยุติธรรม",
+            trigger: "โจทย์ถามว่าคดีนี้ต้องฟ้องต่อศาลปกครองหรือศาลยุติธรรม",
+            keywords: ["ศาลปกครอง", "เขตอำนาจศาลปกครอง", "สัญญาทางปกครอง", "ละเลยต่อหน้าที่"]
+          },
+          {
+            id: "3112-42",
+            num: "พ.ร.บ. จัดตั้งศาลปกครองฯ ม. 42",
+            title: "ผู้มีสิทธิฟ้องและเงื่อนไขก่อนฟ้อง",
+            body: "ผู้ได้รับความเดือดร้อนหรือเสียหายโดยมิอาจหลีกเลี่ยงได้มีสิทธิฟ้องศาลปกครอง (วรรคหนึ่ง) แต่หากกฎหมายกำหนดขั้นตอนการ {{เยียวยาภายใน}} ไว้ (เช่น อุทธรณ์คำสั่ง) ต้องดำเนินการตามขั้นตอนนั้นให้เสร็จก่อนจึงจะฟ้องศาลได้ (วรรคสอง)",
+            trap: "ถ้าได้รับคำสั่งทางปกครองแล้วข้ามขั้นตอนไปฟ้องศาลปกครองทันทีโดยไม่อุทธรณ์ภายใน 15 วันก่อน ศาลปกครองจะไม่รับคำฟ้อง!",
+            trigger: "ผู้ฟ้องได้รับคำสั่งไล่ออกหรือเพิกถอนใบอนุญาต แล้วรีบไปฟ้องศาลปกครองทันทีโดยไม่อุทธรณ์ก่อน",
+            keywords: ["เยียวยาภายใน", "เงื่อนไขก่อนฟ้อง", "ผู้เดือดร้อนเสียหาย"]
+          },
+          {
+            id: "3112-49-52",
+            num: "พ.ร.บ. จัดตั้งศาลปกครองฯ ม. 49, 51, 52",
+            title: "ระยะเวลาการฟ้องคดีปกครอง",
+            body: "การฟ้องขอเพิกถอนกฎหรือคำสั่งทางปกครองต้องยื่นภายใน {{90 วัน}} นับแต่วันที่รู้หรือควรรู้เหตุ การฟ้องคดีละเมิดหรือสัญญาทางปกครองยื่นภายใน {{1 ปี}} (แต่ไม่เกิน {{10 ปี}})",
+            trap: "ต้องแยกประเภทคดีให้ถูกว่าฟ้องเพิกถอนคำสั่ง (90 วัน) หรือฟ้องเรียกค่าเสียหายละเมิด/สัญญา (1 ปี)",
+            trigger: "โจทย์ระบุวันที่ทราบคำสั่งและวันที่ยื่นฟ้อง เพื่อเช็กว่าขาดระยะเวลาฟ้องคดีหรือไม่",
+            keywords: ["90 วัน", "1 ปี", "10 ปี", "อายุความปกครอง", "ระยะเวลาฟ้อง"]
+          },
+          {
+            id: "3112-vp-5",
+            num: "พ.ร.บ. วิธีปฏิบัติฯ ม. 5",
+            title: "คำสั่งทางปกครอง vs กฎ",
+            body: "{{คำสั่งทางปกครอง}} คือการใช้อำนาจตามกฎหมายของเจ้าหน้าที่ที่มีผลเป็นการสร้างนิติสัมพันธ์ขึ้นระหว่างบุคคล มีผลเฉพาะรายเจาะจงตัวบุคคล ส่วน {{กฎ}} คือบทบัญญัติที่มีผลบังคับเป็นการทั่วไป ไม่มุ่งหมายให้ใช้บังคับแก่กรณีใดหรือบุคคลใดเป็นการเฉพาะ",
+            trap: "คำสั่งไล่ออก/ไม่อนุญาตก่อสร้าง = คำสั่งทางปกครอง ส่วน กฎกระทรวง/ประกาศเทศบาลทั่วไป = กฎ",
+            trigger: "โจทย์ถามว่าหนังสือหรือประกาศของหน่วยงานรัฐเป็นคำสั่งทางปกครองหรือเป็นกฎ",
+            keywords: ["คำสั่งทางปกครอง", "กฎ", "เฉพาะราย", "ทั่วไป"]
+          },
+          {
+            id: "3112-vp-13-16",
+            num: "พ.ร.บ. วิธีปฏิบัติฯ ม. 13, 16",
+            title: "เจ้าหน้าที่ขาดความเป็นกลาง",
+            body: "ห้ามเจ้าหน้าที่ที่มีส่วนได้เสีย เป็นคู่สมรส คู่หมั้น ญาติ หรือมีสภาพร้ายแรงอันอาจทำให้การพิจารณาไม่เป็นกลาง ทำการพิจารณาทางปกครอง",
+            trap: "หากเจ้าหน้าที่ที่มีส่วนได้เสียฝืนออกคำสั่ง คำสั่งทางปกครองนั้นไม่ชอบด้วยกฎหมายและถูกเพิกถอนได้",
+            trigger: "กรรมการสอบสวนวินัยหรือผู้ออกคำสั่งเป็นญาติหรือเป็นศัตรูคู่กรณีกับผู้ถูกสั่ง",
+            keywords: ["ความเป็นกลาง", "มีส่วนได้เสีย", "ญาติ", "คัดค้านเจ้าหน้าที่"]
+          },
+          {
+            id: "3112-vp-30-44",
+            num: "พ.ร.บ. วิธีปฏิบัติฯ ม. 30, 37, 40, 44",
+            title: "สิทธิโต้แย้ง ให้เหตุผล และอุทธรณ์คำสั่ง",
+            body: "ก่อนทำคำสั่งกระทบสิทธิต้องให้โอกาสคู่กรณีรับทราบข้อเท็จจริงและโต้แย้ง (ม. 30) คำสั่งเป็นหนังสือต้องให้เหตุผล (ม. 37) แจ้งสิทธิอุทธรณ์ (ม. 40) และคู่กรณีอุทธรณ์คำสั่งต่อเจ้าหน้าที่ผู้ทำคำสั่งภายใน {{15 วัน}} (ม. 44)",
+            trap: "ถ้าคำสั่งไม่ได้แจ้งสิทธิและระยะเวลาอุทธรณ์ไว้ ระยะเวลาอุทธรณ์จะขยายจาก 15 วันเป็น 1 ปี!",
+            trigger: "ออกคำสั่งลงโทษโดยไม่เปิดโอกาสให้ชี้แจง ไม่ระบุเหตุผล หรือถามกำหนดวันอุทธรณ์",
+            keywords: ["15 วัน", "อุทธรณ์คำสั่ง", "ให้เหตุผล", "โต้แย้ง"]
+          },
+          {
+            id: "3112-tort-5-6-8",
+            num: "พ.ร.บ. ละเมิดเจ้าหน้าที่ฯ ม. 5, 6, 8",
+            title: "ความรับผิดทางละเมิดของเจ้าหน้าที่",
+            body: "ละเมิดในการปฏิบัติหน้าที่ ผู้เสียหายต้องฟ้อง {{หน่วยงานรัฐเท่านั้น}} ห้ามฟ้องเจ้าหน้าที่ (ม. 5) แล้วรัฐค่อยไล่เบี้ยเจ้าหน้าที่เฉพาะกรณีจงใจหรือประมาทเลินเล่ออย่างร้ายแรง (ม. 8) ส่วนละเมิดนอกหน้าที่ให้ฟ้อง {{เจ้าหน้าที่ส่วนตัว}} ที่ศาลยุติธรรม ห้ามฟ้องรัฐ (ม. 6)",
+            trap: "จุดหลอกตลอดกาล! (1) ในหน้าที่แต่ไปฟ้องตัวเจ้าหน้าที่ = ยกฟ้อง (2) ประมาทเลินเล่อธรรมดา รัฐไล่เบี้ยเจ้าหน้าที่ไม่ได้ ต้องประมาทเลินเล่ออย่างร้ายแรงเท่านั้น",
+            trigger: "เจ้าหน้าที่ขับรถหลวงไปราชการแล้วชนคน (ในหน้าที่) vs ขับรถหลวงไปเที่ยวส่วนตัวแล้วชนคน (นอกหน้าที่)",
+            keywords: ["ขับรถหลวงชนคน", "ละเมิดเจ้าหน้าที่", "ในหน้าที่", "นอกหน้าที่", "ไล่เบี้ย", "ประมาทเลินเล่ออย่างร้ายแรง"]
+          }
+        ]
+      },
+      {
+        code: "LAW4104",
+        name: "กฎหมายแรงงานและการประกันสังคม",
+        credits: 2,
+        examDate: "2027-01-21",
+        examDateThai: "21 ม.ค. 2570",
+        flowchart: [
+          "เลิกจ้าง",
+          "เช็กบอกกล่าวล่วงหน้า (ม. 17 / ป.พ.พ. 583)",
+          "เช็กค่าชดเชย (ม. 118) vs ข้อยกเว้น (ม. 119)",
+          "เช็ก OT (ม. 61-63)"
+        ],
+        articles: [
+          {
+            id: "4104-17-583",
+            num: "พ.ร.บ. คุ้มครองแรงงาน ม. 17 & ป.พ.พ. ม. 582-583",
+            title: "การบอกกล่าวล่วงหน้าเลิกสัญญาจ้าง",
+            body: "สัญญาจ้างที่ไม่มีกำหนดเวลา นายจ้างต้องบอกกล่าวล่วงหน้าเป็นหนังสือในเมื่อถึงหรือก่อนจะถึงกำหนดจ่ายค่าจ้างคราวหนึ่ง เพื่อให้เป็นผลเลิกสัญญากันเมื่อถึงกำหนดจ่ายค่าจ้างคราวถัดไป (อย่างน้อย {{1 งวดการจ่ายค่าจ้าง}}) เว้นแต่ลูกจ้างจงใจขัดคำสั่งหรือทำผิดร้ายแรง ไล่ออกได้ทันทีโดยไม่ต้องบอกกล่าว (ป.พ.พ. ม. 583)",
+            trap: "ถ้าเลิกจ้างโดยไม่บอกล่วงหน้าและลูกจ้างไม่ได้ทำผิดตาม ม. 119 / ป.พ.พ. ม. 583 นายจ้างต้องจ่าย 'สินจ้างแทนการบอกกล่าวล่วงหน้า' แยกต่างหากจากค่าชดเชย",
+            trigger: "นายจ้างสั่งให้ลูกจ้างออกทันทีโดยไม่แจ้งล่วงหน้า ถามว่าต้องจ่ายค่าตกใจ/สินจ้างแทนการบอกกล่าวหรือไม่",
+            keywords: ["บอกกล่าวล่วงหน้า", "ค่าตกใจ", "583", "ไล่ออกทันที", "1 งวด"]
+          },
+          {
+            id: "4104-61-63",
+            num: "พ.ร.บ. คุ้มครองแรงงาน ม. 61 - 63",
+            title: "ค่าล่วงเวลา (OT) และค่าทำงานในวันหยุด",
+            body: "ค่าล่วงเวลา (OT) วันทำงานปกติไม่น้อยกว่า {{1.5 เท่า}} (ม. 61) ค่าทำงานในวันหยุดไม่น้อยกว่า {{1 หรือ 2 เท่า}} (รายเดือนเพิ่ม 1 เท่า / รายวันได้ 2 เท่า) (ม. 62) และค่าล่วงเวลา (OT) ในวันหยุดไม่น้อยกว่า {{3 เท่า}} (ม. 63)",
+            trap: "ระวังลูกจ้างรายเดือน vs รายวัน! รายเดือนได้ค่าจ้างในวันหยุดอยู่แล้วจึงได้เพิ่มแค่ 1 เท่า ส่วนรายวันไม่ได้ค่าจ้างในวันหยุดจึงได้ 2 เท่า",
+            trigger: "โจทย์ให้คำนวณเงิน OT วันปกติ ทำงานวันอาทิตย์ หรือทำ OT ในวันหยุดนักขัตฤกษ์",
+            keywords: ["OT", "ค่าล่วงเวลา", "วันหยุด", "1.5 เท่า", "3 เท่า", "รายเดือน", "รายวัน"]
+          },
+          {
+            id: "4104-118",
+            num: "พ.ร.บ. คุ้มครองแรงงาน ม. 118",
+            title: "ค่าชดเชยการเลิกจ้าง",
+            body: "นายจ้างต้องจ่ายค่าชดเชยให้ลูกจ้างที่ถูกเลิกจ้างโดยไม่มีความผิด เมื่อทำงานติดต่อกันครบ {{120 วัน}} ขึ้นไป ตามเกณฑ์อายุงานตั้งแต่ {{30 ถึง 400 วัน}} (120 วัน=30, 1 ปี=90, 3 ปี=180, 6 ปี=240, 10 ปี=300, 20 ปีขึ้นไป=400 วัน)",
+            trap: "แม้เป็นสัญญาจ้างมีกำหนดระยะเวลาแน่นอน เมื่อครบกำหนดแล้วไม่ต่อสัญญาก็ยังต้องจ่ายค่าชดเชย เว้นแต่เป็นงานเฉพาะกิจตามข้อยกเว้น ม. 118 วรรคสาม",
+            trigger: "นายจ้างเลิกจ้างลูกจ้างที่ทำงานมาหลายปีเพราะลดต้นทุนหรือไม่มีความผิด",
+            keywords: ["ค่าชดเชย", "120 วัน", "400 วัน", "อายุงาน", "เลิกจ้าง"]
+          },
+          {
+            id: "4104-119",
+            num: "พ.ร.บ. คุ้มครองแรงงาน ม. 119",
+            title: "ข้อยกเว้นนายจ้างไม่ต้องจ่ายค่าชดเชย",
+            body: "นายจ้างไม่ต้องจ่ายค่าชดเชยหากลูกจ้าง: ทุจริตต่อหน้าที่, จงใจทำให้นายจ้างเสียหาย, ประมาทเลินเล่ออย่างร้ายแรง, ฝ่าฝืนข้อบังคับกรณีร้ายแรง (หรือตักเตือนเป็นหนังสือแล้วทำซ้ำใน 1 ปี), ละทิ้งหน้าที่ {{3 วันทำงานติดต่อกัน}} โดยไม่มีเหตุอันสมควร, หรือได้รับโทษจำคุกตามคำพิพากษาถึงที่สุด",
+            trap: "กับดัก 3 วันติดต่อกัน! ต้องนับเฉพาะ 'วันทำงาน' และต้อง 'ไม่มีเหตุอันสมควร' ถ้าป่วยหนักเข้า รพ. ถือว่ามีเหตุอันสมควร จะไม่จ่ายค่าชดเชยไม่ได้",
+            trigger: "ลูกจ้างขาดงาน 3 วันติดต่อกัน ทุจริต หรือฝ่าฝืนกฎบริษัท แล้วนายจ้างไล่ออกไม่จ่ายค่าชดเชย",
+            keywords: ["3 วันติดต่อกัน", "ละทิ้งหน้าที่", "ทุจริต", "ไม่จ่ายค่าชดเชย", "ตักเตือน"]
+          },
+          {
+            id: "4104-121",
+            num: "พ.ร.บ. แรงงานสัมพันธ์ ม. 121",
+            title: "การกระทำอันไม่เป็นธรรม",
+            body: "ห้ามนายจ้างเลิกจ้างหรือกระทำการใดๆ อันอาจเป็นผลให้ลูกจ้างไม่สามารถทนทำงานอยู่ต่อไปได้ เพราะเหตุที่ลูกจ้างไปยื่นข้อเรียกร้อง เจรจา หรือจัดตั้ง/เป็นสมาชิกสหภาพแรงงาน ({{การกระทำอันไม่เป็นธรรม}})",
+            trap: "แม้จะอ้างเหตุอื่นบังหน้า แต่ถ้าเจตนาแท้จริงคือกลั่นแกล้งเพราะลูกจ้างตั้งสหภาพแรงงาน ถือเป็นการกระทำอันไม่เป็นธรรม",
+            trigger: "นายจ้างย้ายงานหรือไล่แกนนำลูกจ้างออกเพราะไปตั้งสหภาพแรงงานหรือยื่นข้อเรียกร้อง",
+            keywords: ["การกระทำอันไม่เป็นธรรม", "สหภาพแรงงาน", "ข้อเรียกร้อง"]
+          },
+          {
+            id: "4104-comp",
+            num: "พ.ร.บ. เงินทดแทน พ.ศ. 2537",
+            title: "สิทธิรับเงินทดแทนจากการทำงาน",
+            body: "คุ้มครองลูกจ้างให้มีสิทธิได้รับเงินทดแทน (ค่ารักษาพยาบาล ค่าทดแทนรายเดือน ค่าฟื้นฟู ค่าทำศพ) เมื่อประสบอันตราย เจ็บป่วย หรือสูญหาย เนื่องจากการทำงานให้นายจ้าง",
+            trap: "ต้องเป็นอันตรายที่เกิดขึ้น 'เนื่องจากการทำงานให้นายจ้าง' (หากเจ็บป่วยนอกเวลางานไม่เกี่ยวกับงาน ไปใช้สิทธิประกันสังคม)",
+            trigger: "ลูกจ้างเกิดอุบัติเหตุจากเครื่องจักรในโรงงานหรือระหว่างออกไปส่งของให้บริษัท",
+            keywords: ["เงินทดแทน", "อุบัติเหตุจากการทำงาน", "ประกันสังคม"]
+          }
+        ]
+      },
+      {
+        code: "LAW4105",
+        name: "หลักวิชาชีพและจรรยาบรรณของนักกฎหมาย",
+        credits: 2,
+        examDate: "2027-01-22",
+        examDateThai: "22 ม.ค. 2570",
+        flowchart: [
+          "ระบุวิชาชีพ (ทนาย/ผู้พิพากษา/อัยการ)",
+          "จับคู่หมวดมรรยาท/จริยธรรม",
+          "ปรับเข้าหลักนิติธรรม & ปรัชญาความยุติธรรม"
+        ],
+        articles: [
+          {
+            id: "4105-aristotle",
+            num: "ปรัชญาความยุติธรรม (Aristotle)",
+            title: "Distributive vs Corrective Justice",
+            body: "อริสโตเติลแบ่งความยุติธรรมเฉพาะส่วนเป็น 2 แบบ: {{Distributive Justice}} (ความยุติธรรมในการจัดสรร) คือการแบ่งปันทรัพยากร สิทธิ เกียรติยศตามสัดส่วนความเหมาะสม และ {{Corrective Justice}} (ความยุติธรรมในการแก้ไขเยียวยา) คือการชดใช้ความเสียหายให้กลับคืนสู่สภาพเดิมเมื่อเกิดการละเมิดหรือผิดสัญญา",
+            trap: "อย่าสลับกัน! Distributive = จัดสรรตามสัดส่วน (เช่น เก็บภาษีอัตราก้าวหน้า) / Corrective = แก้ไขเยียวยาให้เท่าเดิม (เช่น ชดใช้ค่าละเมิด)",
+            trigger: "โจทย์ถามเปรียบเทียบแนวคิดความยุติธรรมของอริสโตเติลพร้อมยกตัวอย่าง",
+            keywords: ["อริสโตเติล", "Aristotle", "Distributive", "Corrective", "จัดสรร", "เยียวยา"]
+          },
+          {
+            id: "4105-m2",
+            num: "มรรยาททนายความ หมวด 2 (ข้อ 5-7)",
+            title: "มรรยาทต่อศาลและในศาล",
+            body: "ทนายความต้องเคารพยำเกรงศาล ห้ามดูหมิ่นศาล ห้ามสมรู้ร่วมคิดทำพยานหลักฐานเท็จ ห้ามเสี้ยมสอนพยานให้เบิกความเท็จ และห้ามหลอกลวงศาลให้หลงเชื่อ",
+            trap: "การแนะนำให้พยานพูดความจริงตามข้อเท็จจริงทำได้ แต่ถ้าแต่งเรื่องหรือสอนให้เบิกความเท็จ ผิดมรรยาทข้อ 6 ทันที",
+            trigger: "ทนายความด่าว่าผู้พิพากษา ปลอมเอกสารยื่นศาล หรือเสี้ยมสอนพยานให้โกหก",
+            keywords: ["ดูหมิ่นศาล", "พยานเท็จ", "หลอกลวงศาล", "หมวด 2"]
+          },
+          {
+            id: "4105-m3",
+            num: "มรรยาททนายความ หมวด 3 (ข้อ 9-12)",
+            title: "มรรยาทต่อตัวความ",
+            body: "ทนายความห้ามสมคบกับฝ่ายตรงข้าม ห้าม {{เปิดเผยความลับ}} ของลูกความ ห้าม {{ทอดทิ้งคดี}} หรือละเลยหน้าที่ และห้ามหลอกลวงเอาทรัพย์สินหรือค่าว่าความจากลูกความโดยมิชอบ",
+            trap: "ข้อสอบตุ๊กตามักออก 1 เหตุการณ์ผิดหลายข้อ เช่น รับเงินฝ่ายตรงข้ามแล้วแกล้งไม่ไปศาล = ผิดทั้งสมคบฝ่ายตรงข้ามและทอดทิ้งคดี ต้องตอบให้ครบ!",
+            trigger: "ทนายความเอาความลับลูกความไปบอกอีกฝ่าย แกล้งไม่ไปศาล หรือรับเงินค่าความแล้วหายตัว",
+            keywords: ["เปิดเผยความลับ", "ทอดทิ้งคดี", "สมคบฝ่ายตรงข้าม", "ตัวความ", "หมวด 3"]
+          },
+          {
+            id: "4105-m4",
+            num: "มรรยาททนายความ หมวด 4 (ข้อ 14-15)",
+            title: "มรรยาทต่อทนายความด้วยกัน",
+            body: "ห้ามแย่งคดีจากทนายความอื่น และห้ามรับทำคดีที่มีทนายความอื่นดูแลอยู่แล้วโดยไม่ได้แจ้งหรือได้รับความยินยอมตามสมควร",
+            trap: "หากลูกความเปลี่ยนใจมาหาทนายคนใหม่เอง ต้องตรวจสอบให้แน่ใจว่ามีการถอนทนายคนเดิมหรือแจ้งให้ทราบแล้ว",
+            trigger: "ทนายความไปชักจูงลูกความของทนายอื่นให้มาจ้างตนแทน หรือแอบรับคดีซ้อน",
+            keywords: ["แย่งคดี", "ทนายความด้วยกัน", "หมวด 4"]
+          },
+          {
+            id: "4105-m6",
+            num: "มรรยาททนายความ หมวด 6 (ข้อ 18-19)",
+            title: "มรรยาทในการโฆษณา",
+            body: "ห้าม {{โฆษณาหาคดี}} อวดอ้างคุณวุฒิหรือความสามารถเกินความจริง และห้ามจ้างนายหน้าหรือให้สินจ้างแก่ผู้ใดเพื่อนำคดีมาให้ว่าความ",
+            trap: "การติดป้ายชื่อสำนักงานทนายความตามปกติทำได้ แต่ห้ามโฆษณาชวนเชื่อว่า 'รับรองชนะคดี 100%' หรือจ้างคนหาลูกความหน้าศาล",
+            trigger: "ทนายความยิงแอดโฆษณาอวดอ้างว่าเก่งที่สุดชนะทุกคดี หรือแบ่งเปอร์เซ็นต์ให้นายหน้าหาคดี",
+            keywords: ["โฆษณาหาคดี", "อวดอ้างคุณวุฒิ", "นายหน้า", "หมวด 6"]
+          },
+          {
+            id: "4105-ethics",
+            num: "จริยธรรมตุลาการ-อัยการ & หลักนิติธรรม",
+            title: "ความเป็นอิสระ เป็นกลาง ซื่อสัตย์ และ Rule of Law",
+            body: "ผู้พิพากษาและอัยการต้องยึดมั่นในความเป็นอิสระ (ปราศจากการแทรกแซง) ความเป็นกลาง (ปราศจากอคติ 4: รัก โกรธ หลง กลัว) ความซื่อสัตย์สุจริต และ {{หลักนิติธรรม}} (Rule of Law) คือกฎหมายอยู่เหนืออำนาจบุคคลและทุกคนเสมอภาคภายใต้กฎหมาย",
+            trap: "เวลาเขียนตอบแนวบรรยาย อย่าตอบแค่ความรู้สึกส่วนตัว ต้องโยงเข้าหลักความเป็นอิสระ ความเป็นกลาง และหลักนิติธรรมเสมอ",
+            trigger: "ผู้พิพากษา/อัยการรับของขวัญจากคู่ความ ถูกผู้ใหญ่สั่งให้ตัดสินช่วยญาติ หรือถามเรื่อง Rule of Law",
+            keywords: ["หลักนิติธรรม", "Rule of Law", "ความเป็นอิสระ", "ความเป็นกลาง", "อคติ 4", "ผู้พิพากษา"]
+          }
+        ]
+      }
+    ];
+
+    const QUICK_KEYWORDS = [
+      "ทะเลาะวิวาท", "ปฏิเสธลอยๆ", "ขับรถหลวงชนคน", "3 วันติดต่อกัน",
+      "50,000 บาท", "เกิน 6 เดือน", "โฆษณาหาคดี", "เจ้าของรวม"
+    ];
+
+    const VS_PAIRS = [
+      {
+        subject: "LAW3105",
+        title: "ฟ้องซ้อน vs พิจารณาซ้ำ vs ฟ้องซ้ำ",
+        cols: 3,
+        items: [
+          { head: "ฟ้องซ้อน (ม. 173)", desc: "คดีแรก 'ยังอยู่ระหว่างพิจารณา' (ยังไม่จบ) ห้ามโจทก์ไปฟ้องจำเลยเรื่องเดียวกันอีก" },
+          { head: "พิจารณาซ้ำ (ม. 144)", desc: "ใน 'คดีเดียวกัน' ศาลวินิจฉัยชี้ขาดประเด็นนั้นไปแล้ว ห้ามขอให้พิจารณาประเด็นเดิมอีก" },
+          { head: "ฟ้องซ้ำ (ม. 148)", desc: "คดีแรก 'พิพากษาถึงที่สุดแล้ว' ห้ามคู่ความเดิมมาฟ้องประเด็นเดิมอีก" }
+        ]
+      },
+      {
+        subject: "LAW3104",
+        title: "ผู้พิพากษาคนเดียว vs องค์คณะ 2 คน",
+        cols: 2,
+        items: [
+          { head: "คนเดียว (ม. 25)", desc: "แพ่ง ≤ 300,000 บ. / อาญาโทษ ≤ 3 ปี (ลงโทษจริงจำคุก ≤ 6 เดือน หรือปรับ ≤ 10,000 บ.)" },
+          { head: "องค์คณะ 2 คน (ม. 26)", desc: "แพ่ง > 300,000 บ. / อาญาโทษ > 3 ปี หรือจะลงโทษจริงเกิน 6 เดือน / ปรับเกิน 10,000 บ." }
+        ]
+      },
+      {
+        subject: "LAW3107",
+        title: "คำสั่งระหว่างพิจารณา vs อุทธรณ์ทันที",
+        cols: 2,
+        items: [
+          { head: "ระหว่างพิจารณา (ม. 226)", desc: "ห้ามอุทธรณ์ทันที ต้อง 'โต้แย้งคำสั่งไว้' แล้วรออุทธรณ์ภายใน 1 เดือนหลังศาลพิพากษา" },
+          { head: "อุทธรณ์ทันที (ม. 227-228)", desc: "สั่งไม่รับคำฟ้อง / สั่งจำหน่ายคดี / สั่งคุ้มครองชั่วคราว อุทธรณ์ได้ทันทีไม่ต้องโต้แย้ง" }
+        ]
+      },
+      {
+        subject: "LAW3107",
+        title: "ร้องขัดทรัพย์ vs การกันส่วน",
+        cols: 2,
+        items: [
+          { head: "ร้องขัดทรัพย์ (ม. 323)", desc: "บุคคลภายนอกอ้างว่าทรัพย์ที่ถูกยึดไม่ใช่ของลูกหนี้เลย (เป็นของตนฝ่ายเดียว)" },
+          { head: "การกันส่วน (ม. 324)", desc: "เป็น 'เจ้าของรวม' กับลูกหนี้ตามคำพิพากษา ขอแบ่งเงินส่วนของตนจากการขายทอดตลาด" }
+        ]
+      },
+      {
+        subject: "LAW3112",
+        title: "ละเมิดในหน้าที่ vs นอกหน้าที่",
+        cols: 2,
+        items: [
+          { head: "ในหน้าที่ (ม. 5)", desc: "ฟ้อง 'หน่วยงานรัฐเท่านั้น' ห้ามฟ้องเจ้าหน้าที่ (รัฐไล่เบี้ยตาม ม. 8 เมื่อจงใจ/ประมาทร้ายแรง)" },
+          { head: "นอกหน้าที่ (ม. 6)", desc: "ฟ้อง 'เจ้าหน้าที่เป็นการส่วนตัว' ที่ศาลยุติธรรม ห้ามฟ้องหน่วยงานรัฐ" }
+        ]
+      },
+      {
+        subject: "LAW3112",
+        title: "คำสั่งทางปกครอง vs กฎ",
+        cols: 2,
+        items: [
+          { head: "คำสั่งทางปกครอง (ม. 5)", desc: "มีผลเฉพาะราย เจาะจงตัวบุคคล เช่น คำสั่งไล่ออก คำสั่งไม่อนุญาตก่อสร้าง" },
+          { head: "กฎ (ม. 5)", desc: "มีผลบังคับเป็นการทั่วไป ไม่เจาะจงตัวบุคคล เช่น กฎกระทรวง ประกาศเทศบาล" }
+        ]
+      },
+      {
+        subject: "LAW4104",
+        title: "สินจ้างบอกกล่าวล่วงหน้า vs ค่าชดเชย",
+        cols: 2,
+        items: [
+          { head: "บอกกล่าวล่วงหน้า (ม. 17)", desc: "เลิกจ้างไม่แจ้งล่วงหน้าอย่างน้อย 1 งวดจ่ายค่าจ้าง (ข้อยกเว้น: ป.พ.พ. ม. 583 / ม. 119)" },
+          { head: "ค่าชดเชย (ม. 118)", desc: "จ่ายตามอายุงาน (ครบ 120 วันขึ้นไป ได้ 30–400 วัน) ข้อยกเว้นดู ม. 119 เท่านั้น" }
+        ]
+      },
+      {
+        subject: "LAW4105",
+        title: "Distributive vs Corrective Justice",
+        cols: 2,
+        items: [
+          { head: "Distributive (จัดสรร)", desc: "แบ่งปันทรัพยากร สิทธิ หน้าที่ตามสัดส่วนความเหมาะสม (รัฐกับประชาชน เช่น ภาษี)" },
+          { head: "Corrective (แก้ไขเยียวยา)", desc: "ชดใช้เยียวยาความเสียหายให้กลับคืนสู่สภาพเดิมเมื่อละเมิด/ผิดสัญญา (เอกชนกับเอกชน)" }
+        ]
+      }
+    ];
+
+    const QUIZZES = [
+      // LAW3104 (2)
+      {
+        id: "q1",
+        subject: "LAW3104",
+        question: "นาย ก. ถูกฟ้องคดีอาญาฐานทำร้ายร่างกาย (อัตราโทษจำคุกไม่เกิน 2 ปี) ต่อศาลแขวง ผู้พิพากษาคนเดียวนั่งพิจารณาแล้วเห็นว่าพฤติการณ์ร้ายแรง จึงพิพากษาลงโทษจำคุก 8 เดือน คำพิพากษาชอบด้วยกฎหมายหรือไม่?",
+        choices: [
+          "ชอบ เพราะเป็นคดีอาญาที่มีอัตราโทษตามกฎหมายไม่เกิน 3 ปี",
+          "ไม่ชอบ เพราะผู้พิพากษาคนเดียวจะลงโทษจำคุกเกิน 6 เดือนไม่ได้ ต้องครบองค์คณะ 2 คน",
+          "ชอบ เพราะศาลแขวงมีอำนาจพิจารณาคดีโทษไม่เกิน 3 ปีอยู่แล้ว",
+          "ไม่ชอบ เพราะคดีทำร้ายร่างกายต้องฟ้องศาลจังหวัดเท่านั้น"
+        ],
+        correct: 1,
+        step1: "พระธรรมนูญศาลยุติธรรม ม. 25 (5) และ ม. 26: ผู้พิพากษาคนเดียวมีอำนาจพิพากษาคดีอาญาโทษไม่เกิน 3 ปี แต่ห้ามลงโทษจำคุกเกิน 6 เดือน หรือปรับเกิน 10,000 บาท หากจะลงโทษเกินกว่านั้นต้องมีองค์คณะอย่างน้อย 2 คน",
+        step2: "แม้คดีนี้จะมีอัตราโทษไม่เกิน 3 ปีอยู่ในอำนาจศาลแขวง แต่ผู้พิพากษาคนเดียวพิพากษาลงโทษจำคุกถึง 8 เดือน ซึ่งเกิน 6 เดือน จึงเกินอำนาจผู้พิพากษาคนเดียว",
+        step3: "คำพิพากษาไม่ชอบด้วยกฎหมาย เพราะขาดองค์คณะตาม ม. 26"
+      },
+      {
+        id: "q2",
+        subject: "LAW3104",
+        question: "ระหว่างพิจารณาคดีแพ่งทุนทรัพย์ 500,000 บาท ผู้พิพากษาคนที่ 2 ติดภารกิจไปประชุมสัมมนาต่างจังหวัด ผู้พิพากษาคนที่ 1 จึงนั่งพิจารณาและอ่านคำพิพากษาไปคนเดียวโดยอ้างเหตุจำเป็นอันมิอาจก้าวล่วงได้ ชอบหรือไม่?",
+        choices: [
+          "ชอบ เพราะการไปประชุมถือเป็นเหตุจำเป็นทางราชการ",
+          "ชอบ เพราะคดีแพ่ง 500,000 บาท อยู่ในอำนาจผู้พิพากษาคนเดียว",
+          "ไม่ชอบ เพราะการไปประชุมไม่ใช่เหตุจำเป็นอันมิอาจก้าวล่วงได้ตาม ม. 31",
+          "ชอบ หากคู่ความทั้งสองฝ่ายไม่คัดค้าน"
+        ],
+        correct: 2,
+        step1: "พระธรรมนูญศาลยุติธรรม ม. 26 และ ม. 31: คดีแพ่งทุนทรัพย์เกิน 300,000 บาท ต้องมีองค์คณะอย่างน้อย 2 คน เว้นแต่มีเหตุจำเป็นอันมิอาจก้าวล่วงได้ (เช่น ป่วยกะทันหัน ตาย ลาออก)",
+        step2: "การไปประชุมสัมมนาเป็นเหตุที่ทราบล่วงหน้าและจัดการได้ ไม่ใช่เหตุจำเป็นอันมิอาจก้าวล่วงได้ตาม ม. 31",
+        step3: "การนั่งพิจารณาและพิพากษาคนเดียวจึงไม่ชอบด้วยกฎหมายเพราะขาดองค์คณะ"
+      },
+      // LAW3105 (2)
+      {
+        id: "q3",
+        subject: "LAW3105",
+        question: "นายแดงฟ้องนายดำเรียกเงินกู้ 200,000 บาท ต่อศาลจังหวัดเชียงใหม่ ขณะคดีอยู่ระหว่างสืบพยาน นายดำไปยื่นฟ้องนายแดงต่อศาลจังหวัดลำพูนว่าสัญญากู้ฉบับเดียวกันเป็นโมฆะ คดีหลังเป็น 'ฟ้องซ้อน' หรือไม่?",
+        choices: [
+          "เป็นฟ้องซ้อน เพราะคดีแรกยังอยู่ระหว่างพิจารณา",
+          "เป็นฟ้องซ้อน เพราะเป็นเรื่องสัญญากู้ฉบับเดียวกัน",
+          "ไม่เป็นฟ้องซ้อน เพราะ ม. 173 ห้ามเฉพาะโจทก์คนเดิมฟ้องซ้อน ไม่ได้ห้ามจำเลยไปฟ้อง",
+          "เป็นฟ้องซ้ำตาม ม. 148"
+        ],
+        correct: 2,
+        step1: "ป.วิ.พ. ม. 173 วรรคสอง (1): นับแต่ยื่นคำฟ้อง ห้ามมิให้ 'โจทก์' ยื่นคำฟ้องเรื่องเดียวกันต่อศาลเดียวกันหรือศาลอื่นอีก",
+        step2: "คดีแรกนายแดงเป็นโจทก์ฟ้องนายดำ แต่คดีหลังนายดำ (จำเลยคดีแรก) เป็นฝ่ายไปฟ้องนายแดง จึงไม่ใช่กรณีโจทก์คนเดิมฟ้องซ้อน",
+        step3: "คดีหลังของนายดำไม่เป็นฟ้องซ้อนตาม ม. 173 วรรคสอง (1)"
+      },
+      {
+        id: "q4",
+        subject: "LAW3105",
+        question: "โจทก์ฟ้องจำเลยผิดสัญญาซื้อขาย จำเลยยื่นคำให้การสั้นๆ เพียงว่า 'จำเลยขอปฏิเสธฟ้องโจทก์ทั้งหมด' โดยไม่ได้ชี้แจงเหตุผล ผลทางกฎหมายจะเป็นอย่างไร?",
+        choices: [
+          "ศาลต้องสืบพยานโจทก์และจำเลยทุกประเด็น",
+          "ถือว่าจำเลยไม่ได้ปฏิเสธโดยชัดแจ้ง เท่ากับยอมรับข้อเท็จจริงตามฟ้องโจทก์",
+          "ศาลต้องสั่งให้จำเลยแก้ไขคำให้การใหม่",
+          "ถือว่าโจทก์ฟ้องเคลือบคลุม"
+        ],
+        correct: 1,
+        step1: "ป.วิ.พ. ม. 177 วรรคสอง: จำเลยต้องแสดงโดยชัดแจ้งในคำให้การว่ายอมรับหรือปฏิเสธข้ออ้างของโจทก์ทั้งสิ้นหรือแต่บางส่วน รวมทั้งเหตุแห่งการนั้น",
+        step2: "การปฏิเสธลอยๆ ว่าปฏิเสธฟ้องโจทก์ทั้งหมดโดยไม่แสดงเหตุผล ถือว่าไม่ชอบด้วย ม. 177 วรรคสอง",
+        step3: "ถือว่าจำเลยยอมรับข้อเท็จจริงตามฟ้องโจทก์ ไม่มีประเด็นข้อพิพาทที่ต้องสืบพยาน"
+      },
+      // LAW3106 (2)
+      {
+        id: "q5",
+        subject: "LAW3106",
+        question: "นายเอกและนายโทท้าทายและสมัครใจชกต่อยทะเลาะวิวาทกัน นายเอกถูกนายโทต่อยฟันหัก (บาดเจ็บสาหัส) นายเอกจึงไปยื่นฟ้องนายโทต่อศาลเอง ศาลจะรับฟ้องหรือไม่?",
+        choices: [
+          "รับฟ้อง เพราะนายเอกได้รับบาดเจ็บสาหัสจริง",
+          "ไม่รับฟ้อง เพราะนายเอกสมัครใจวิวาท ไม่ใช่ผู้เสียหายโดยนิตินัยตาม ม. 2(4)",
+          "รับฟ้องได้เฉพาะหากอัยการอนุญาต",
+          "รับฟ้องได้ เพราะความผิดฐานทำร้ายร่างกายเป็นอาญาแผ่นดิน"
+        ],
+        correct: 1,
+        step1: "ป.วิ.อ. ม. 2(4) และ ม. 28(2): ผู้มีอำนาจฟ้องคดีอาญาต้องเป็นผู้เสียหายโดยนิตินัย คือไม่มีส่วนร่วมในการกระทำความผิด",
+        step2: "นายเอกสมัครใจทะเลาะวิวาทกับนายโท ถือว่ามีส่วนร่วมกระทำความผิด (มือไม่สะอาด) จึงไม่ใช่ผู้เสียหายโดยนิตินัย",
+        step3: "นายเอกไม่มีอำนาจฟ้องคดีอาญาด้วยตนเอง ศาลต้องยกฟ้อง"
+      },
+      {
+        id: "q6",
+        subject: "LAW3106",
+        question: "นาย ก. ถูกนาย ข. ฉ้อโกง (ความผิดต่อส่วนตัว) นาย ก. ไม่ได้แจ้งความร้องทุกข์ แต่ตำรวจทราบข่าวเองจึงจับนาย ข. มาสอบสวนแล้วส่งสำนวนให้อัยการฟ้อง อัยการมีอำนาจฟ้องหรือไม่?",
+        choices: [
+          "มีอำนาจฟ้อง เพราะตำรวจสอบสวนเสร็จสิ้นแล้ว",
+          "ไม่มีอำนาจฟ้อง เพราะความผิดต่อส่วนตัวไม่มีคำร้องทุกข์ การสอบสวนมิชอบตาม ม. 121 ส่งผลให้อัยการฟ้องไม่ได้ตาม ม. 120",
+          "มีอำนาจฟ้อง หากนาย ก. มาขอเป็นโจทก์ร่วมทีหลัง",
+          "มีอำนาจฟ้อง เพราะฉ้อโกงเป็นอาญาแผ่นดิน"
+        ],
+        correct: 1,
+        step1: "ป.วิ.อ. ม. 121 วรรคสอง และ ม. 120: คดีความผิดต่อส่วนตัว ห้ามสอบสวนเว้นแต่มีคำร้องทุกข์ตามระเบียบ และห้ามอัยการฟ้องโดยไม่มีการสอบสวนที่ชอบ",
+        step2: "คดีฉ้อโกงเป็นความผิดต่อส่วนตัว เมื่อนาย ก. ไม่ได้ร้องทุกข์ ตำรวจจึงไม่มีอำนาจสอบสวน การสอบสวนไม่ชอบด้วยกฎหมาย",
+        step3: "พนักงานอัยการไม่มีอำนาจฟ้องตาม ม. 120 ศาลต้องยกฟ้อง"
+      },
+      // LAW3107 (2)
+      {
+        id: "q7",
+        subject: "LAW3107",
+        question: "โจทก์ฟ้องจำเลยเรียกเงิน 100,000 บาท ศาลชั้นต้นพิพากษาให้จำเลยชำระเงิน 60,000 บาท โจทก์ไม่พอใจจึงยื่นอุทธรณ์ในปัญหาข้อเท็จจริงเพื่อขอให้จำเลยจ่ายเพิ่มอีก 40,000 บาท อุทธรณ์ได้หรือไม่?",
+        choices: [
+          "อุทธรณ์ได้ เพราะทุนทรัพย์ตอนฟ้องศาลชั้นต้นคือ 100,000 บาท เกิน 50,000 บาท",
+          "อุทธรณ์ไม่ได้ เพราะทุนทรัพย์ที่พิพาทกันในชั้นอุทธรณ์คือ 40,000 บาท ไม่เกิน 50,000 บาท",
+          "อุทธรณ์ได้เสมอในคดีแพ่ง",
+          "อุทธรณ์ไม่ได้ เพราะศาลชั้นต้นให้ชนะคดีแล้ว"
+        ],
+        correct: 1,
+        step1: "ป.วิ.พ. ม. 224 วรรคหนึ่ง: คดีที่ทุนทรัพย์พิพาทกันในชั้นอุทธรณ์ไม่เกิน 50,000 บาท ห้ามอุทธรณ์ในปัญหาข้อเท็จจริง",
+        step2: "แม้ฟ้อง 100,000 บาท แต่ศาลให้แล้ว 60,000 บาท ส่วนที่โจทก์อุทธรณ์ขอเพิ่มคือ 40,000 บาท ซึ่งไม่เกิน 50,000 บาท",
+        step3: "ต้องห้ามอุทธรณ์ในปัญหาข้อเท็จจริงตาม ม. 224 วรรคหนึ่ง (เว้นแต่ผู้พิพากษาเห็นแย้งหรือรับรอง)"
+      },
+      {
+        id: "q8",
+        subject: "LAW3107",
+        question: "เจ้าหนี้ตามคำพิพากษานำยึดที่ดินซึ่งมีชื่อลูกหนี้และน้องสาวลูกหนี้เป็น 'เจ้าของรวม' คนละครึ่ง น้องสาวลูกหนี้ต้องใช้สิทธิทางศาลตามมาตราใด?",
+        choices: [
+          "ยื่นคำร้องขัดทรัพย์ตาม ม. 323 เพื่อให้ปล่อยที่ดินทั้งแปลง",
+          "ยื่นคำร้องขอคุ้มครองชั่วคราวตาม ม. 254",
+          "ยื่นคำร้องขอกันส่วนตาม ม. 324 เพื่อขอแบ่งเงินส่วนของตน",
+          "ยื่นอุทธรณ์คำสั่งระหว่างพิจารณาตาม ม. 226"
+        ],
+        correct: 2,
+        step1: "ป.วิ.พ. ม. 323 vs ม. 324: ร้องขัดทรัพย์ (ม. 323) ใช้เมื่อบุคคลภายนอกอ้างว่าทรัพย์ไม่ใช่ของลูกหนี้เลย ส่วนเจ้าของรวมต้องใช้การกันส่วน (ม. 324)",
+        step2: "น้องสาวเป็นเจ้าของรวมในที่ดินกับลูกหนี้ ไม่ใช่เจ้าของแต่เพียงผู้เดียว จึงร้องขอให้ปล่อยทรัพย์ทั้งแปลงไม่ได้",
+        step3: "น้องสาวต้องยื่นคำร้องขอกันส่วนตาม ม. 324"
+      },
+      // LAW3112 (2)
+      {
+        id: "q9",
+        subject: "LAW3112",
+        question: "นายสมชาย พนักงานขับรถของกรมทางหลวง ขับรถราชการไปส่งเอกสารตามคำสั่งผู้บังคับบัญชา แล้วประมาทชนรถของนายวิชัยเสียหาย นายวิชัยจะฟ้องเรียกค่าเสียหายจากนายสมชายเป็นการส่วนตัวได้หรือไม่?",
+        choices: [
+          "ฟ้องนายสมชายได้ เพราะนายสมชายเป็นคนขับรถชนเอง",
+          "ฟ้องได้ทั้งนายสมชายและกรมทางหลวงพร้อมกัน",
+          "ฟ้องนายสมชายไม่ได้ ต้องฟ้องกรมทางหลวง (หน่วยงานของรัฐ) เท่านั้นตาม ม. 5",
+          "ฟ้องใครก็ได้แล้วแต่ผู้เสียหายจะเลือก"
+        ],
+        correct: 2,
+        step1: "พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539 ม. 5: หากเจ้าหน้าที่ทำละเมิดในการปฏิบัติหน้าที่ ผู้เสียหายต้องฟ้องหน่วยงานของรัฐเท่านั้น ห้ามฟ้องเจ้าหน้าที่",
+        step2: "นายสมชายขับรถไปส่งเอกสารตามคำสั่งผู้บังคับบัญชา ถือเป็นการปฏิบัติหน้าที่โดยตรง",
+        step3: "นายวิชัยจะฟ้องนายสมชายเป็นการส่วนตัวไม่ได้ ต้องฟ้องกรมทางหลวงเท่านั้น"
+      },
+      {
+        id: "q10",
+        subject: "LAW3112",
+        question: "จากข้อ 9 หากกรมทางหลวงชดใช้ค่าเสียหายให้นายวิชัยไปแล้ว และตรวจสอบพบว่านายสมชายเพียงแค่ 'ประมาทเลินเล่อธรรมดา' กรมทางหลวงมีสิทธิไล่เบี้ยเอาเงินคืนจากนายสมชายหรือไม่?",
+        choices: [
+          "มีสิทธิไล่เบี้ยเต็มจำนวน เพราะนายสมชายเป็นคนทำผิด",
+          "ไม่มีสิทธิไล่เบี้ย เพราะ ม. 8 ให้รัฐไล่เบี้ยได้เฉพาะกรณีจงใจหรือประมาทเลินเล่ออย่างร้ายแรงเท่านั้น",
+          "มีสิทธิไล่เบี้ยได้กึ่งหนึ่ง",
+          "มีสิทธิไล่เบี้ยได้หากฟ้องต่อศาลปกครองภายใน 90 วัน"
+        ],
+        correct: 1,
+        step1: "พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539 ม. 8: หน่วยงานของรัฐมีสิทธิเรียกให้เจ้าหน้าที่ชดใช้ (ไล่เบี้ย) ได้เฉพาะกรณีที่เจ้าหน้าที่กระทำด้วยความจงใจหรือประมาทเลินเล่ออย่างร้ายแรง",
+        step2: "นายสมชายกระทำด้วยความประมาทเลินเล่อธรรมดา ไม่ถึงขั้นประมาทเลินเล่ออย่างร้ายแรง",
+        step3: "กรมทางหลวงไม่มีสิทธิไล่เบี้ยเอาเงินคืนจากนายสมชาย"
+      },
+      // LAW4104 (2)
+      {
+        id: "q11",
+        subject: "LAW4104",
+        question: "ลูกจ้างทำงานมา 5 ปี ประสบอุบัติเหตุรถล้มต้องนอนโรงพยาบาล 4 วันทำงานติดต่อกันโดยไม่ได้โทรแจ้งบริษัท นายจ้างจึงเลิกจ้างโดยอ้างว่าละทิ้งหน้าที่ 3 วันทำงานติดต่อกันและไม่จ่ายค่าชดเชย ชอบหรือไม่?",
+        choices: [
+          "ชอบ เพราะขาดงานเกิน 3 วันทำงานติดต่อกันตาม ม. 119(5)",
+          "ชอบ เพราะไม่ได้โทรลาตามระเบียบบริษัท",
+          "ไม่ชอบ เพราะการนอนโรงพยาบาลถือว่า 'มีเหตุอันสมควร' ไม่เข้าข้อยกเว้น ม. 119(5) นายจ้างต้องจ่ายค่าชดเชย",
+          "ไม่ชอบ แต่นายจ้างจ่ายค่าชดเชยแค่ครึ่งเดียว"
+        ],
+        correct: 2,
+        step1: "พ.ร.บ. คุ้มครองแรงงาน ม. 119 (5): นายจ้างไม่ต้องจ่ายค่าชดเชยเมื่อลูกจ้างละทิ้งหน้าที่เป็นเวลา 3 วันทำงานติดต่อกัน 'โดยไม่มีเหตุอันสมควร'",
+        step2: "การประสบอุบัติเหตุต้องนอนโรงพยาบาลเป็นเหตุสุดวิสัยที่ถือว่ามีเหตุอันสมควร แม้จะเกิน 3 วันทำงานติดต่อกันก็ตาม",
+        step3: "ไม่เข้าข้อยกเว้น ม. 119(5) นายจ้างต้องจ่ายค่าชดเชยตามอายุงาน (5 ปี = 180 วัน ตาม ม. 118)"
+      },
+      {
+        id: "q12",
+        subject: "LAW4104",
+        question: "นายจ้างให้ลูกจ้าง 'รายเดือน' (ได้รับค่าจ้างในวันหยุดอยู่แล้ว) มาทำงานในวันอาทิตย์ (วันหยุดประจำสัปดาห์) ในเวลาทำงานปกติ 8 ชั่วโมง นายจ้างต้องจ่ายค่าทำงานในวันหยุดเพิ่มอีกอย่างน้อยกี่เท่า?",
+        choices: [
+          "เพิ่มอีกอย่างน้อย 1 เท่า (ม. 62(1))",
+          "เพิ่มอีกอย่างน้อย 2 เท่า (ม. 62(2))",
+          "เพิ่มอีกอย่างน้อย 1.5 เท่า (ม. 61)",
+          "เพิ่มอีกอย่างน้อย 3 เท่า (ม. 63)"
+        ],
+        correct: 0,
+        step1: "พ.ร.บ. คุ้มครองแรงงาน ม. 62 (1): สำหรับลูกจ้างที่มีสิทธิได้รับค่าจ้างในวันหยุด (ลูกจ้างรายเดือน) ให้จ่ายค่าทำงานในวันหยุดเพิ่มขึ้นอีกไม่น้อยกว่า 1 เท่าของอัตราค่าจ้างต่อชั่วโมงในวันทำงาน",
+        step2: "ลูกจ้างรายนี้เป็นลูกจ้างรายเดือนและทำในเวลาทำงานปกติ (ไม่ใช่ OT วันหยุด)",
+        step3: "นายจ้างต้องจ่ายค่าทำงานในวันหยุดเพิ่มขึ้นอีกอย่างน้อย 1 เท่า"
+      },
+      // LAW4105 (2)
+      {
+        id: "q13",
+        subject: "LAW4105",
+        question: "ทนายความ ก. ยิงโฆษณาออนไลน์ระบุว่า 'ทนายมือหนึ่ง รับประกันชนะคดี 100% แพ้คืนเงิน' พร้อมแบ่งค่านายหน้า 10% ให้ผู้ที่พาคนมาจ้างว่าความ พฤติกรรมนี้ผิดมรรยาททนายความหมวดใด?",
+        choices: [
+          "หมวด 2 มรรยาทต่อศาล",
+          "หมวด 3 มรรยาทต่อตัวความ",
+          "หมวด 4 มรรยาทต่อทนายความด้วยกัน",
+          "หมวด 6 มรรยาทในการโฆษณา (ข้อ 18-19)"
+        ],
+        correct: 3,
+        step1: "ข้อบังคับสภาทนายความว่าด้วยมรรยาททนายความ พ.ศ. 2529 หมวด 6 (ข้อ 18-19): ห้ามทนายความโฆษณาหาคดี อวดอ้างคุณวุฒิเกินจริง หรือให้สินจ้างแก่นายหน้าเพื่อนำคดีมาให้ว่าความ",
+        step2: "ทนาย ก. โฆษณาอวดอ้างรับประกันชนะคดี 100% และแบ่งค่านายหน้า 10% เป็นการฝ่าฝืนข้อห้ามทั้งสองประการ",
+        step3: "ผิดมรรยาททนายความ หมวด 6 ข้อ 18 และข้อ 19"
+      },
+      {
+        id: "q14",
+        subject: "LAW4105",
+        question: "ศาลพิพากษาให้ผู้ขับรถประมาทชนคนอื่นต้องชดใช้ค่ารักษาพยาบาลและค่าซ่อมรถให้ผู้เสียหายเต็มจำนวนตามความเสียหายจริง สอดคล้องกับหลักความยุติธรรมแบบใดของอริสโตเติล?",
+        choices: [
+          "Distributive Justice (ความยุติธรรมในการจัดสรร)",
+          "Corrective Justice (ความยุติธรรมในการแก้ไขเยียวยา)",
+          "Natural Justice (ความยุติธรรมตามธรรมชาติเท่านั้น)",
+          "Rule of Law (หลักนิติธรรม)"
+        ],
+        correct: 1,
+        step1: "ปรัชญาความยุติธรรมของอริสโตเติล: Corrective Justice (ความยุติธรรมในการแก้ไขเยียวยา) มุ่งชดใช้เยียวยาความเสียหายให้กลับคืนสู่สภาพเดิมเมื่อเกิดการละเมิดหรือผิดสัญญา",
+        step2: "การสั่งให้ผู้ทำละเมิดชดใช้ค่ารักษาพยาบาลและค่าซ่อมรถเป็นการแก้ไขเยียวยาความเสียหายที่เกิดขึ้นระหว่างเอกชน",
+        step3: "สอดคล้องกับหลัก Corrective Justice (ความยุติธรรมในการแก้ไขเยียวยา)"
+      }
+    ];
+
+    /* ==========================================================================
+       2. STATE MANAGEMENT & LOCALSTORAGE
+       ========================================================================== */
+    const STORAGE_KEY = "pocket_law_ru_v1";
+    let appState = {
+      theme: "light",
+      mastery: {}, // { articleId: 'hard' | 'mid' | 'easy' }
+      starred: {}, // { articleId: true }
+      notes: {},   // { articleId: "string" }
+      quizStats: { answered: 0, correct: 0 }
+    };
+
+    // UI transient state
+    let currentTab = "deck";
+    let subjectSort = "date"; // 'date' | 'code'
+    let activeSubjectCode = null;
+    let clozeMode = false;
+    let allRevealed = false;
+    let articleFilter = "all"; // 'all' | 'unmastered' | 'starred'
+    let searchSubTab = "search"; // 'search' | 'vs'
+
+    // Quiz state
+    let quizList = [];
+    let quizIndex = 0;
+    let quizAnsweredCurrent = false;
+
+    // TTS state
+    let ttsPlaylist = [];
+    let ttsIndex = 0;
+    let ttsRate = 1.0;
+    let ttsIsPlaying = false;
+    let ttsIsPaused = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = Object.assign(appState, parsed);
+        }
+      } catch (e) {
+        console.warn("Could not load state from localStorage", e);
+      }
+      applyTheme(appState.theme);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Could not save state", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    /* ==========================================================================
+       3. HEADER: THEME & EXAM COUNTDOWN
+       ========================================================================== */
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = appState.theme === "dark" ? "light" : "dark";
+      applyTheme(next);
+      saveState();
+      showToast(next === "dark" ? "เปิดโหมดกลางคืน 🌙" : "เปิดโหมดสว่าง ☀️");
+    });
+
+    function updateCountdown() {
+      const firstExam = new Date("2027-01-21T00:00:00+07:00");
+      const now = new Date();
+      const diffMs = firstExam - now;
+      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      const badge = document.getElementById("countdownBadge");
+      if (days > 0) {
+        badge.textContent = `⏳ อีก ${days} วันสอบ`;
+      } else if (days === 0) {
+        badge.textContent = "🔥 วันสอบวันนี้!";
+      } else {
+        badge.textContent = "📅 ช่วงสอบ 1/2569";
+      }
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION
+       ========================================================================== */
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+
+      if (tabName === "deck") {
+        renderSubjectList();
+        if (activeSubjectCode) renderArticleList();
+      } else if (tabName === "search") {
+        renderSearchResults();
+      } else if (tabName === "tts") {
+        buildTtsPlaylist();
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    /* ==========================================================================
+       5. TAB 1: DECK & ACTIVE RECALL
+       ========================================================================== */
+    function setSubjectSort(mode) {
+      subjectSort = mode;
+      document.getElementById("sortByDateBtn").classList.toggle("active", mode === "date");
+      document.getElementById("sortByCodeBtn").classList.toggle("active", mode === "code");
+      renderSubjectList();
+    }
+
+    function getAllArticles() {
+      const list = [];
+      SUBJECTS.forEach(s => {
+        s.articles.forEach(a => list.push({ ...a, subjectCode: s.code, subjectName: s.name }));
+      });
+      return list;
+    }
+
+    function renderSubjectList() {
+      const all = getAllArticles();
+      const masteredCount = all.filter(a => appState.mastery[a.id] === "easy").length;
+      const pct = all.length ? Math.round((masteredCount / all.length) * 100) : 0;
+
+      document.getElementById("overallMasteryText").textContent = `${masteredCount} / ${all.length} มาตรา`;
+      document.getElementById("overallMasteryPct").textContent = `${pct}% แม่นแล้ว`;
+      document.getElementById("overallMasteryBar").style.width = `${pct}%`;
+
+      const sorted = [...SUBJECTS].sort((a, b) => {
+        if (subjectSort === "date") {
+          return a.examDate.localeCompare(b.examDate) || a.code.localeCompare(b.code);
+        }
+        return a.code.localeCompare(b.code);
+      });
+
+      const container = document.getElementById("subjectListContainer");
+      container.innerHTML = sorted.map(sub => {
+        const total = sub.articles.length;
+        const done = sub.articles.filter(a => appState.mastery[a.id] === "easy").length;
+        const subPct = Math.round((done / total) * 100);
+        return `
+          <div class="card subject-card" onclick="openSubjectDetail('${sub.code}')">
+            <div class="subject-top">
+              <div>
+                <span class="subject-code">${sub.code} • ${sub.credits} นก.</span>
+                <div class="subject-name">${sub.name}</div>
+              </div>
+              <span class="subject-date">สอบ ${sub.examDateThai}</span>
+            </div>
+            <div class="subject-meta">
+              <span>${total} มาตราสำคัญ</span>
+              <span>แม่นแล้ว ${done}/${total} (${subPct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${subPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openSubjectDetail(code) {
+      activeSubjectCode = code;
+      articleFilter = "all";
+      document.querySelectorAll("#deckDetailView .pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.filter === "all");
+      });
+
+      const sub = SUBJECTS.find(s => s.code === code);
+      document.getElementById("detailSubjectCode").textContent = `${sub.code} • สอบ ${sub.examDateThai}`;
+      document.getElementById("detailSubjectName").textContent = sub.name;
+
+      document.getElementById("detailFlowchart").innerHTML = sub.flowchart.map((step, idx) => {
+        const arrow = idx < sub.flowchart.length - 1 ? `<span class="flow-arrow">➔</span>` : "";
+        return `<span class="flow-step">${step}</span>${arrow}`;
+      }).join("");
+
+      document.getElementById("deckListView").style.display = "none";
+      document.getElementById("deckDetailView").style.display = "block";
+      renderArticleList();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function closeSubjectDetail() {
+      activeSubjectCode = null;
+      document.getElementById("deckDetailView").style.display = "none";
+      document.getElementById("deckListView").style.display = "block";
+      renderSubjectList();
+    }
+
+    function toggleClozeMode() {
+      clozeMode = document.getElementById("clozeToggle").checked;
+      allRevealed = false;
+      const btn = document.getElementById("revealAllBtn");
+      btn.style.display = clozeMode ? "inline-flex" : "none";
+      btn.textContent = "เปิดทั้งหมด";
+      renderArticleList();
+    }
+
+    function toggleRevealAll() {
+      allRevealed = !allRevealed;
+      document.getElementById("revealAllBtn").textContent = allRevealed ? "ปิดทั้งหมด" : "เปิดทั้งหมด";
+      document.querySelectorAll("#articleListContainer .cloze-word").forEach(el => {
+        el.classList.toggle("hidden", !allRevealed);
+        el.classList.toggle("revealed", allRevealed);
+      });
+    }
+
+    function setArticleFilter(filter) {
+      articleFilter = filter;
+      document.querySelectorAll("#deckDetailView .pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.filter === filter);
+      });
+      renderArticleList();
+    }
+
+    function formatClozeText(text, useCloze) {
+      return text.replace(/\{\{([^}]+)\}\}/g, (_, word) => {
+        if (!useCloze) {
+          return `<span class="cloze-word normal">${word}</span>`;
+        }
+        const cls = allRevealed ? "revealed" : "hidden";
+        return `<span class="cloze-word ${cls}" onclick="toggleSingleCloze(this)">${word}</span>`;
+      });
+    }
+
+    function toggleSingleCloze(el) {
+      if (el.classList.contains("hidden")) {
+        el.classList.remove("hidden");
+        el.classList.add("revealed");
+      } else if (el.classList.contains("revealed")) {
+        el.classList.remove("revealed");
+        el.classList.add("hidden");
+      }
+    }
+
+    function buildArticleCardHTML(art, showSubjectBadge = false, useCloze = false) {
+      const m = appState.mastery[art.id] || "";
+      const isStarred = !!appState.starred[art.id];
+      const noteText = appState.notes[art.id] || "";
+      const hasNote = noteText.trim().length > 0;
+
+      return `
+        <div class="card">
+          <div class="article-head">
+            <div>
+              ${showSubjectBadge ? `<span class="subject-code">${art.subjectCode}</span>` : ""}
+              <h3 class="article-num">${art.num}</h3>
+              <p class="article-title">${art.title}</p>
+            </div>
+            <button class="star-btn ${isStarred ? "starred" : ""}" onclick="toggleStar('${art.id}')" aria-label="ปักหมุด">
+              ${isStarred ? "★" : "☆"}
+            </button>
+          </div>
+
+          <div class="article-body">${formatClozeText(art.body, useCloze)}</div>
+
+          <div class="callout callout-trap">
+            <span class="callout-label">⚠️ จุดหลอกออกสอบ</span>
+            ${art.trap}
+          </div>
+
+          <div class="callout callout-trigger">
+            <span class="callout-label">🎯 เจอโจทย์แบบไหน</span>
+            ${art.trigger}
+          </div>
+
+          <div class="mastery-row">
+            <button class="m-btn ${m === "hard" ? "active-hard" : ""}" onclick="setMastery('${art.id}', 'hard')">🔴 จำไม่ได้</button>
+            <button class="m-btn ${m === "mid" ? "active-mid" : ""}" onclick="setMastery('${art.id}', 'mid')">🟡 คุ้นๆ</button>
+            <button class="m-btn ${m === "easy" ? "active-easy" : ""}" onclick="setMastery('${art.id}', 'easy')">🟢 แม่นแล้ว</button>
+          </div>
+
+          <button class="note-toggle" onclick="toggleNoteBox('note-${art.id}')">
+            📝 ${hasNote ? "ดู/แก้ไขโน้ตส่วนตัว (มีบันทึก)" : "จดโน้ตช่วยจำส่วนตัว"}
+          </button>
+          <div id="note-${art.id}" class="note-box ${hasNote ? "open" : ""}">
+            <textarea class="note-textarea" placeholder="จดทริกจำของตัวเองที่นี่ (บันทึกอัตโนมัติ)..." oninput="saveNote('${art.id}', this.value)">${noteText}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArticleList() {
+      const sub = SUBJECTS.find(s => s.code === activeSubjectCode);
+      if (!sub) return;
+
+      let list = sub.articles;
+      if (articleFilter === "unmastered") {
+        list = list.filter(a => appState.mastery[a.id] !== "easy");
+      } else if (articleFilter === "starred") {
+        list = list.filter(a => !!appState.starred[a.id]);
+      }
+
+      const container = document.getElementById("articleListContainer");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">ไม่พบมาตราในตัวกรองนี้ 🎉</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(a => buildArticleCardHTML(a, false, clozeMode)).join("");
+    }
+
+    function setMastery(id, level) {
+      appState.mastery[id] = level;
+      saveState();
+      if (currentTab === "deck" && activeSubjectCode) renderArticleList();
+      if (currentTab === "search") renderSearchResults();
+      const labels = { hard: "บันทึก: จำไม่ได้ 🔴", mid: "บันทึก: คุ้นๆ 🟡", easy: "บันทึก: แม่นแล้ว 🟢" };
+      showToast(labels[level]);
+    }
+
+    function toggleStar(id) {
+      appState.starred[id] = !appState.starred[id];
+      saveState();
+      if (currentTab === "deck" && activeSubjectCode) renderArticleList();
+      if (currentTab === "search") renderSearchResults();
+      showToast(appState.starred[id] ? "ปักหมุดมาตราแล้ว ⭐" : "เอาปักหมุดออกแล้ว");
+    }
+
+    function toggleNoteBox(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.classList.toggle("open");
+    }
+
+    function saveNote(id, val) {
+      appState.notes[id] = val;
+      saveState();
+    }
+
+    /* ==========================================================================
+       6. TAB 2: KEYWORD SEARCH & VS MODE
+       ========================================================================== */
+    function setSearchSubTab(mode) {
+      searchSubTab = mode;
+      document.getElementById("subSearchBtn").classList.toggle("active", mode === "search");
+      document.getElementById("subVsBtn").classList.toggle("active", mode === "vs");
+      document.getElementById("searchModeView").style.display = mode === "search" ? "block" : "none";
+      document.getElementById("vsModeView").style.display = mode === "vs" ? "block" : "none";
+    }
+
+    function initSearchAndVs() {
+      // Quick Chips
+      document.getElementById("quickChipsContainer").innerHTML = QUICK_KEYWORDS.map(kw =>
+        `<button class="pill" onclick="applyQuickKeyword('${kw}')">${kw}</button>`
+      ).join("");
+
+      // VS Mode Cards
+      document.getElementById("vsListContainer").innerHTML = VS_PAIRS.map(pair => `
+        <div class="card">
+          <div class="vs-card-title">
+            <span>⚔️ ${pair.title}</span>
+            <span class="subject-code" style="margin:0;">${pair.subject}</span>
+          </div>
+          <div class="vs-grid ${pair.cols === 3 ? "cols-3" : ""}">
+            ${pair.items.map(it => `
+              <div class="vs-col">
+                <div class="vs-col-head">${it.head}</div>
+                <div>${it.desc}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      renderSearchResults();
+    }
+
+    function applyQuickKeyword(kw) {
+      const input = document.getElementById("keywordInput");
+      input.value = kw;
+      renderSearchResults();
+    }
+
+    function clearSearch() {
+      document.getElementById("keywordInput").value = "";
+      renderSearchResults();
+    }
+
+    function renderSearchResults() {
+      const q = document.getElementById("keywordInput").value.trim().toLowerCase();
+      document.getElementById("clearSearchBtn").style.display = q ? "block" : "none";
+
+      const container = document.getElementById("searchResultsContainer");
+      if (!q) {
+        container.innerHTML = `<div class="empty-state">พิมพ์คีย์เวิร์ดจากโจทย์ หรือแตะปุ่มด้านบนเพื่อค้นหามาตราที่ต้องปรับใช้ทันที 🔍</div>`;
+        return;
+      }
+
+      const all = getAllArticles();
+      const matches = all.filter(a => {
+        const hay = `${a.subjectCode} ${a.subjectName} ${a.num} ${a.title} ${a.body} ${a.trap} ${a.trigger} ${a.keywords.join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!matches.length) {
+        container.innerHTML = `<div class="empty-state">ไม่พบมาตราที่ตรงกับ "${q}" ลองใช้คำค้นอื่นดูนะครับ</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); margin-bottom:8px;">พบ ${matches.length} มาตราที่เกี่ยวข้อง</div>` +
+        matches.map(a => buildArticleCardHTML(a, true, false)).join("");
+    }
+
+    /* ==========================================================================
+       7. TAB 3: MINI CASE QUIZ (1 นาที)
+       ========================================================================== */
+    function initQuizDropdown() {
+      const sel = document.getElementById("quizSubjectSelect");
+      SUBJECTS.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.code;
+        opt.textContent = `${s.code} ${s.name}`;
+        sel.appendChild(opt);
+      });
+      updateQuizStatsUI();
+      initQuizSession();
+    }
+
+    function updateQuizStatsUI() {
+      const { answered, correct } = appState.quizStats;
+      const pct = answered ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("quizStatScore").textContent = `${correct} / ${answered}`;
+      document.getElementById("quizStatPct").textContent = `${pct}%`;
+    }
+
+    function resetQuizStats() {
+      appState.quizStats = { answered: 0, correct: 0 };
+      saveState();
+      updateQuizStatsUI();
+      showToast("รีเซ็ตสถิติการทำข้อสอบแล้ว");
+    }
+
+    function initQuizSession() {
+      const filter = document.getElementById("quizSubjectSelect").value;
+      const pool = filter === "ALL" ? [...QUIZZES] : QUIZZES.filter(q => q.subject === filter);
+      // Shuffle
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      quizList = pool;
+      quizIndex = 0;
+      renderCurrentQuiz();
+    }
+
+    function renderCurrentQuiz() {
+      const container = document.getElementById("quizCardContainer");
+      if (!quizList.length) {
+        container.innerHTML = `<div class="empty-state">ยังไม่มีโจทย์ในหมวดนี้</div>`;
+        return;
+      }
+
+      if (quizIndex >= quizList.length) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; padding: 24px 16px;">
+            <div style="font-size:36px; margin-bottom:8px;">🎉</div>
+            <h3 style="margin:0 0 6px 0;">ฝึกครบทุกข้อในชุดนี้แล้ว!</h3>
+            <p style="color:var(--text-muted); font-size:13.5px; margin:0 0 16px 0;">ฝึกซ้ำบ่อยๆ เพื่อให้จับจุดหลอกและวางหลัก 3 สเต็ปได้คล่องมือ</p>
+            <button class="btn btn-primary" onclick="initQuizSession()">🔄 เริ่มสุ่มทำใหม่อีกครั้ง</button>
+          </div>
+        `;
+        return;
+      }
+
+      quizAnsweredCurrent = false;
+      const q = quizList[quizIndex];
+      const letters = ["ก.", "ข.", "ค.", "ง."];
+
+      container.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="subject-code">${q.subject}</span>
+            <span style="font-size:12px; color:var(--text-muted); font-weight:600;">ข้อที่ ${quizIndex + 1} / ${quizList.length}</span>
+          </div>
+          <div class="quiz-q-text">${q.question}</div>
+          <div id="quizChoices">
+            ${q.choices.map((c, idx) => `
+              <button class="choice-btn" id="choice-${idx}" onclick="submitQuizChoice(${idx})">
+                <strong>${letters[idx]}</strong>
+                <span>${c}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="quizFeedbackArea"></div>
+        </div>
+      `;
+    }
+
+    function submitQuizChoice(chosenIdx) {
+      if (quizAnsweredCurrent) return;
+      quizAnsweredCurrent = true;
+
+      const q = quizList[quizIndex];
+      const isCorrect = chosenIdx === q.correct;
+
+      appState.quizStats.answered += 1;
+      if (isCorrect) appState.quizStats.correct += 1;
+      saveState();
+      updateQuizStatsUI();
+
+      q.choices.forEach((_, idx) => {
+        const btn = document.getElementById(`choice-${idx}`);
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+        else if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong");
+      });
+
+      document.getElementById("quizFeedbackArea").innerHTML = `
+        <div class="answer-steps">
+          <h4>${isCorrect ? "✅ ถูกต้อง! เก่งมากครับ" : "❌ ยังไม่ถูก ลองดูแนวธงคำตอบด้านล่างครับ"}</h4>
+          <div class="step-item"><strong>1. วางหลักกฎหมาย:</strong> ${q.step1}</div>
+          <div class="step-item"><strong>2. ปรับบทข้อเท็จจริง:</strong> ${q.step2}</div>
+          <div class="step-item"><strong>3. ฟันธงสรุป:</strong> ${q.step3}</div>
+        </div>
+        <div style="margin-top: 12px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="nextQuizQuestion()">ข้อถัดไป ➔</button>
+        </div>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      quizIndex += 1;
+      renderCurrentQuiz();
+    }
+
+    /* ==========================================================================
+       8. TAB 4: TTS AUDIO PLAYLIST (Web Speech API)
+       ========================================================================== */
+    function initTtsDropdown() {
+      const sel = document.getElementById("ttsPlaylistSelect");
+      SUBJECTS.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.code;
+        opt.textContent = `${s.code} ${s.name}`;
+        sel.appendChild(opt);
+      });
+      buildTtsPlaylist();
+    }
+
+    function buildTtsPlaylist() {
+      ttsStop();
+      const val = document.getElementById("ttsPlaylistSelect").value;
+      const all = getAllArticles();
+
+      if (val === "UNMASTERED") {
+        ttsPlaylist = all.filter(a => appState.mastery[a.id] !== "easy");
+      } else {
+        ttsPlaylist = all.filter(a => a.subjectCode === val);
+      }
+      ttsIndex = 0;
+      renderTtsPlaylist();
+    }
+
+    function renderTtsPlaylist() {
+      const container = document.getElementById("ttsPlaylistContainer");
+      if (!ttsPlaylist.length) {
+        document.getElementById("ttsNowSubject").textContent = "ไม่มีรายการในเพลย์ลิสต์";
+        document.getElementById("ttsNowTitle").textContent = "🎉 คุณแม่นทุกมาตราแล้ว!";
+        container.innerHTML = `<div class="empty-state">ไม่มีมาตราที่ยังไม่แม่น ลองเลือกเพลย์ลิสต์รายวิชาด้านบนเพื่อฟังทบทวนครับ</div>`;
+        return;
+      }
+
+      const cur = ttsPlaylist[ttsIndex];
+      document.getElementById("ttsNowSubject").textContent = `${cur.subjectCode} • รายการที่ ${ttsIndex + 1}/${ttsPlaylist.length}`;
+      document.getElementById("ttsNowTitle").textContent = `${cur.num} ${cur.title}`;
+
+      container.innerHTML = ttsPlaylist.map((item, idx) => `
+        <div class="playlist-item ${idx === ttsIndex && ttsIsPlaying ? "playing" : ""}" onclick="playTtsAt(${idx})">
+          <div class="playlist-item-info">
+            <div class="playlist-item-num">${idx === ttsIndex && ttsIsPlaying ? "🔊 " : ""}${item.subjectCode} • ${item.num}</div>
+            <div class="playlist-item-sub">${item.title}</div>
+          </div>
+          <span style="font-size:14px; color:var(--primary);">${idx === ttsIndex && ttsIsPlaying ? "กำลังอ่าน" : "▶"}</span>
+        </div>
+      `).join("");
+    }
+
+    function speakCurrentTts() {
+      if (!("speechSynthesis" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง TTS");
+        return;
+      }
+      if (!ttsPlaylist.length) return;
+
+      window.speechSynthesis.cancel();
+      const item = ttsPlaylist[ttsIndex];
+      const cleanBody = item.body.replace(/\{\{|\}\}/g, "");
+      const includeTrap = document.getElementById("ttsIncludeTrap").checked;
+      const textToRead = `${item.subjectCode} ${item.num} ${item.title}. ${cleanBody}` +
+        (includeTrap ? `. จุดหลอกออกสอบ. ${item.trap}` : "");
+
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      utter.lang = "th-TH";
+      utter.rate = ttsRate;
+
+      utter.onstart = () => {
+        ttsIsPlaying = true;
+        ttsIsPaused = false;
+        document.getElementById("ttsPlayBtn").textContent = "⏸";
+        renderTtsPlaylist();
+      };
+
+      utter.onend = () => {
+        if (ttsIsPlaying && ttsIndex < ttsPlaylist.length - 1) {
+          ttsIndex += 1;
+          speakCurrentTts();
+        } else {
+          ttsIsPlaying = false;
+          ttsIsPaused = false;
+          document.getElementById("ttsPlayBtn").textContent = "▶";
+          renderTtsPlaylist();
+        }
+      };
+
+      utter.onerror = () => {
+        ttsIsPlaying = false;
+        ttsIsPaused = false;
+        document.getElementById("ttsPlayBtn").textContent = "▶";
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function ttsTogglePlay() {
+      if (!("speechSynthesis" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง TTS");
+        return;
+      }
+      if (!ttsPlaylist.length) return;
+
+      if (ttsIsPlaying && !ttsIsPaused) {
+        window.speechSynthesis.pause();
+        ttsIsPaused = true;
+        document.getElementById("ttsPlayBtn").textContent = "▶";
+      } else if (ttsIsPlaying && ttsIsPaused) {
+        window.speechSynthesis.resume();
+        ttsIsPaused = false;
+        document.getElementById("ttsPlayBtn").textContent = "⏸";
+      } else {
+        speakCurrentTts();
+      }
+    }
+
+    function ttsStop() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      ttsIsPlaying = false;
+      ttsIsPaused = false;
+      document.getElementById("ttsPlayBtn").textContent = "▶";
+      if (ttsPlaylist.length) renderTtsPlaylist();
+    }
+
+    function ttsNext() {
+      if (!ttsPlaylist.length) return;
+      ttsIndex = (ttsIndex + 1) % ttsPlaylist.length;
+      speakCurrentTts();
+    }
+
+    function ttsPrev() {
+      if (!ttsPlaylist.length) return;
+      ttsIndex = (ttsIndex - 1 + ttsPlaylist.length) % ttsPlaylist.length;
+      speakCurrentTts();
+    }
+
+    function playTtsAt(idx) {
+      ttsIndex = idx;
+      speakCurrentTts();
+    }
+
+    function setTtsRate(rate) {
+      ttsRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => {
+        b.classList.toggle("active", parseFloat(b.dataset.rate) === rate);
+      });
+      if (ttsIsPlaying) speakCurrentTts();
+    }
+
+    /* ==========================================================================
+       9. INITIALIZATION
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateCountdown();
+      renderSubjectList();
+      initSearchAndVs();
+      initQuizDropdown();
+      initTtsDropdown();
+    });
+  </script>
+</body>
+</html>
